@@ -1,0 +1,129 @@
+[
+{
+"id": "tuhfa",
+"ar": "تحفة الأطفال",
+"nl": "Tuhfat al-Atfal",
+"dar": "سليمان الجمزوري",
+"dnl": "Sulayman al-Jamzuri",
+"g": "tj",
+"n": 61
+},
+{
+"id": "jazariyya",
+"ar": "المقدمة الجزرية",
+"nl": "Al-Muqaddimah al-Jazariyyah",
+"dar": "ابن الجزري",
+"dnl": "Ibn al-Jazari",
+"g": "tj",
+"n": 109
+},
+{
+"id": "shatibiyya",
+"ar": "الشاطبية",
+"nl": "Ash-Shatibiyyah (Hirz al-Amani)",
+"dar": "الإمام الشاطبي",
+"dnl": "Imam ash-Shatibi",
+"g": "qi",
+"n": 1173
+},
+{
+"id": "durra",
+"ar": "الدرة المضية",
+"nl": "Ad-Durrah al-Mudiyyah",
+"dar": "ابن الجزري",
+"dnl": "Ibn al-Jazari",
+"g": "qi",
+"n": 241
+},
+{
+"id": "tayyiba",
+"ar": "طيبة النشر",
+"nl": "Tayyibat an-Nashr",
+"dar": "ابن الجزري",
+"dnl": "Ibn al-Jazari",
+"g": "qi",
+"n": 1015
+},
+{
+"id": "bayquniyya",
+"ar": "المنظومة البيقونية",
+"nl": "Al-Bayquniyyah",
+"dar": "عمر البيقوني",
+"dnl": "Umar al-Bayquni",
+"g": "ha",
+"n": 34
+},
+{
+"id": "iraqi",
+"ar": "ألفية العراقي",
+"nl": "Alfiyyat al-Iraqi",
+"dar": "عبد الرحيم العراقي",
+"dnl": "Abd ar-Rahim al-Iraqi",
+"g": "ha",
+"n": 234,
+"van": 1002
+},
+{
+"id": "lamiyya",
+"ar": "القصيدة اللامية",
+"nl": "Al-Lamiyyah",
+"dar": "منسوبة لابن تيمية",
+"dnl": "toegeschreven aan Ibn Taymiyyah",
+"g": "aq",
+"n": 16
+},
+{
+"id": "jawhara",
+"ar": "جوهرة التوحيد",
+"nl": "Jawharat at-Tawhid",
+"dar": "إبراهيم اللقاني",
+"dnl": "Ibrahim al-Laqani",
+"g": "aq",
+"n": 144
+},
+{
+"id": "ajurrumiyya",
+"ar": "نظم الآجرومية",
+"nl": "Nazm al-Ajurrumiyyah",
+"dar": "محمد بن آبّ القلاوي",
+"dnl": "Muhammad ibn Abb al-Qallawi",
+"g": "na",
+"n": 152
+},
+{
+"id": "ibnmalik",
+"ar": "ألفية ابن مالك",
+"nl": "Alfiyyat Ibn Malik",
+"dar": "محمد بن عبد الله بن مالك",
+"dnl": "Ibn Malik",
+"g": "na",
+"n": 1002
+},
+{
+"id": "rahbiyya",
+"ar": "الرحبية",
+"nl": "Ar-Rahbiyyah",
+"dar": "محمد بن علي الرحبي",
+"dnl": "Muhammad ibn Ali ar-Rahbi",
+"g": "fa",
+"n": 176
+},
+{
+"id": "sullam",
+"ar": "السلم المنورق",
+"nl": "As-Sullam al-Munawraq",
+"dar": "عبد الرحمن الأخضري",
+"dnl": "Abd ar-Rahman al-Akhdari",
+"g": "ma",
+"n": 144
+},
+{
+"id": "miiyya",
+"ar": "الأرجوزة المئية",
+"nl": "Al-Urjuzah al-Mi’iyyah",
+"dar": "ابن أبي العز الحنفي",
+"dnl": "Ibn Abi al-Izz al-Hanafi",
+"g": "si",
+"n": 100
+}
+]

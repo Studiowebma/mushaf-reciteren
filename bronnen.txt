@@ -1,0 +1,14 @@
+Spraakmodel: ort/model.onnx = HisnLabs/tajweed-v2 (onnx/model-int8.onnx, ongewijzigd), Apache License 2.0, https://huggingface.co/HisnLabs/tajweed-v2
+  Licentietekst: https://www.apache.org/licenses/LICENSE-2.0
+Rekenmodule: onnxruntime-web 1.31.1, Copyright (c) Microsoft Corporation, MIT License, https://github.com/microsoft/onnxruntime
+Gedichten (map gedichten/): klassieke teksten, omgezet naar één formaat; verlengstreepjes en losse leestekens verwijderd
+  Tuhfat al-Atfal, Jazariyyah, Shatibiyyah, Bayquniyyah, Urjuzah Mi'iyyah: https://github.com/jashan190/hifz-al-mutun- (Apache License 2.0)
+  Ad-Durrah, Tayyibat an-Nashr: https://github.com/010Hamza010/motoun, naar al-Maktaba ash-Shamela (geen licentie vermeld)
+  Alfiyyat al-Iraqi (vers 1-234), Lamiyyah, Jawharat at-Tawhid, Nazm al-Ajurrumiyyah, as-Sullam al-Munawraq: https://ar.wikisource.org (CC BY-SA 4.0), drie typfouten hersteld
+  Alfiyyat Ibn Malik (1002 verzen): https://github.com/usefmahmud/alfiyya-map, naar al-Maktaba ash-Shamela, uitgave Abd al-Muhsin al-Qasim (geen licentie vermeld)
+  Ar-Rahbiyyah (176 verzen): https://github.com/Shk199/mutoon-api (geen licentie vermeld); een typfout in vers 52 hersteld
+Geluid (niet in de app opgeslagen, rechtstreeks beluisterd; alleen op een eigen webadres):
+  Koran: https://everyayah.com (geen licentie vermeld)
+  Tuhfah, Jazariyyah, Shatibiyyah, Durrah, Tayyibah: Muhammad al-Hoofy, archive.org (Public Domain Mark)
+  Alfiyyat Ibn Malik: Rashad al-Qurashi, archive.org/details/oussamadouli45_gmail_68. (Public Domain Mark)
+  Rahbiyyah: Abdulaziz as-Sini, archive.org/details/alra7bea (CC BY-NC 4.0)
