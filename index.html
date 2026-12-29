@@ -157,15 +157,15 @@ label.btn input{display:none}
 .card+.card{margin-top:12px}label.btn{display:inline-flex;align-items:center}
 .qsel{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px;font-size:16px}body.plg .player{z-index:31;bottom:calc(var(--sb) + 12px)}body.plg .pb{padding-bottom:calc(var(--sb) + 90px)}
 .gw{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}.gw span{color:var(--mut)}.gk{display:flex;gap:8px;margin:10px 0 4px}.gk select,.gk input{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px}.gk select{flex:1;font-family:Amiri,serif;font-size:18px}.gk input{width:96px}
-.gv{direction:rtl;font-family:Amiri,"Amiri Quran",serif;font-size:clamp(22px,6vw,28px);line-height:1.9}
+.gv{direction:rtl;font-family:Amiri,"Amiri Quran",serif;font-size:var(--gf,24px);line-height:1.9;margin-top:8px}
 .gv h3{font-family:Amiri,serif;font-size:21px;text-align:center;color:var(--gold);margin:22px 0 6px}
-.vs{position:relative;display:grid;grid-template-columns:34px 1fr;padding:4px 6px 4px 8px;border-radius:12px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 108px}
-.vs>i{grid-row:1/3;font:500 12px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--mut);padding-top:20px;text-align:start}
-.vs p{margin:0;text-align:right}.vs p+p{text-align:left}
+.vs{position:relative;display:grid;grid-template-columns:30px minmax(0,var(--gk,1fr));justify-content:center;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 108px}
+.vs>i{grid-row:1/3;font:500 12px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--mut);padding-top:calc(var(--gf,24px)*.95 - 6px);text-align:start}
+.vs p{margin:0;text-align:justify;text-align-last:justify}
 .vs.nu{background:#1f9d6a14;content-visibility:visible}
 .vs .rcm{transition:left .16s ease-out,width .16s ease-out,opacity .2s}
 :root[data-theme=dark] .vs .rcm{background:#4fd39a40;box-shadow:inset 0 -3px 0 #4fd39a}
-@media (min-width:760px){.vs{grid-template-columns:44px 1fr 1fr;gap:0 22px;contain-intrinsic-size:auto 56px}.vs>i{grid-row:1}.vs p+p{text-align:right}}
+.gv.twee .vs{grid-template-columns:34px var(--gk) var(--gk);gap:0 56px;contain-intrinsic-size:auto 66px}.gv.twee .vs>i{grid-row:1}
 body.rcg .recite{z-index:31}body.rcg .rcw{display:none}body.rcg .pb{padding-bottom:calc(var(--sb) + 45vh)}
 </style>
 <section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle">
@@ -224,7 +224,7 @@ body.ui .player{bottom:calc(var(--sb) + 118px)}
 <script src="woordplek.js"></script>
 <script>
 {
-const VERSIE='9 (29-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='10 (29-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -563,12 +563,29 @@ async function playFrom(i,keepRep){
 /* voordracht van een gedicht: delen [bestand, beginvers, beginseconde]; per gedicht zijn er vaak meer voordragers */
 const gdWie=id=>GG[id]&&(GG[id].find(x=>x.item===S.gq[id])||GG[id][0]);
 const gdDeel=(g,i)=>{const d=gdWie(g.id).d;let k=0;while(k+1<d.length&&d[k+1][1]<=i+1)k++;return k};
-const gdLabel=()=>{const{g,k,x}=plG,v=x.d[k][1];plZeg(g.d.b[g.d.v[v-1][0]]||`${gNaam(g.e)} · ${num(v)}`,x.wie||t('onbek'))};
-function gdSpeel(g,k,blijf){const x=gdWie(g.id),[f,v,sec=0]=x.d[k],u=`https://archive.org/download/${x.item}/${encodeURIComponent(f)}`;if(rc)rcStop();if(playI>=0){const o=playI;playI=-1;paint(AY[o][2])}
-  plG={g,k,x};if(au.src!==u||au.error)au.src=u;au.currentTime=sec;gdLabel();if(!blijf&&gd===g)gdNaar(v-1);speel()}
-au.onloadedmetadata=()=>{const s=plG?.x.d[plG.k][2];if(s&&au.currentTime<s-1)au.currentTime=s};
+/* tijden per woord: {bestand:[[vers,t,d,...],...]} in tienden -> per bestand lijsten T (seconden), V (vers), W (woord) */
+const GT={};
+function gdTijd(id){const x=gdWie(id);if(!x)return;const n=`${id}-${GG[id].indexOf(x)}`,b=GT[n];if(b!==undefined)return b;GT[n]=null;
+  getJSON(`gedichten/tijd/${n}.json`).then(d=>{const u={};for(const f in d){const o=u[f]={T:[],V:[],W:[]};for(const[v,...q]of d[f]){let s=0;q.forEach((y,w)=>{s+=y;o.T.push(s/10);o.V.push(v);o.W.push(w)})}}GT[n]=u}).catch(()=>{delete GT[n]});return null}
+/* waar begint vers v (1 = eerste)? [deel, seconde], een ademtocht eerder */
+function gdPlek(g,v){const x=gdWie(g.id),k=gdDeel(g,v-1),d=x.d[k],u=gdTijd(g.id)?.[d[0]],i=u?u.V.indexOf(v):-1;return[k,i<0?d[2]||0:i===0&&!d[2]?0:Math.max(0,u.T[i]-.2)]}
+const gdLabel=()=>{const{g,k,x,v=x.d[k][1]}=plG;plZeg(g.d.b[g.d.v[v-1][0]]||gNaam(g.e),`${x.wie||t('onbek')} · ${t('gGa')} ${num(v)}`)};
+/* meelezen: het woord dat klinkt aanwijzen, net als bij het reciteren */
+let gdR=0;
+function gdLoop(){cancelAnimationFrame(gdR);if(!plG)return;gdR=requestAnimationFrame(gdLoop);if(au.seeking||au.readyState<2)return;const{g,k,x}=plG,u=gdTijd(g.id)?.[x.d[k][0]];if(!u)return;
+  const s=au.currentTime+.12,T=u.T;let a=0,z=T.length;while(a<z){const m=a+z>>1;if(T[m]<=s)a=m+1;else z=m}
+  const i=a-1;let v=i<0?u.V[0]:u.V[i],w=i<0?-1:u.W[i];if(!v)return;
+  if(plG.doel){if(v===plG.doel||s>plG.sec+1.5)plG.doel=0;else{v=plG.doel;w=-1}}   // staartje van het vorige vers niet aanwijzen
+  if(plG.v!==v){plG.v=v;gdLabel()}
+  if(gd===g&&!rc&&$('#gV'))gdMerk(v-1,w)}
+function gdSpeel(g,k,blijf,van){const x=gdWie(g.id),[f,v,s0=0]=x.d[k],sec=van?.[1]??s0,u=`https://archive.org/download/${x.item}/${encodeURIComponent(f)}`;if(rc)rcStop();if(playI>=0){const o=playI;playI=-1;paint(AY[o][2])}
+  plG={g,k,x,sec,v:van?.[2]||v,doel:van?.[2]};if(au.src!==u||au.error)au.src=u;au.currentTime=sec;gdLabel();if(!blijf&&gd===g)gdNaar(plG.v-1);speel();gdLoop()}
+/* na wisselen van voordrager even wachten op zijn tijden, zodat hetzelfde vers verdergaat */
+async function gdWacht(g,v){const x=gdWie(g.id);for(let i=0;i<30&&gdTijd(g.id)===null;i++)await new Promise(r=>setTimeout(r,50));if(plG?.g===g&&gdWie(g.id)===x)gdVers(g,v,true)}
+const gdVers=(g,v,blijf)=>{const p=gdPlek(g,v);gdSpeel(g,p[0],blijf,[...p,v])};
+au.onloadedmetadata=()=>{const s=plG?.sec;if(s&&au.currentTime<s-1)au.currentTime=s};
 /* meer delen in één bestand: tijdens het afspelen bijhouden welk deel klinkt */
-au.ontimeupdate=()=>{if(!plG||au.seeking)return;const{k,x}=plG,n=x.d[k+1];if(n&&n[0]===x.d[k][0]&&au.currentTime>=n[2]){plG.k++;gdLabel()}};
+au.ontimeupdate=()=>{if(!plG||au.seeking)return;const{k,x}=plG,n=x.d[k+1];if(n&&n[0]===x.d[k][0]&&au.currentTime>=n[2]){plG.k++;plG.v=n[1];gdLabel()}};
 au.onended=()=>{
   if(plG){const{g,k,x}=plG;k+1<x.d.length?gdSpeel(g,k+1):stopPlay();return}
   if(playI<0)return;
@@ -576,7 +593,7 @@ au.onended=()=>{
   if(plMode==='s'){const s=AY[playI][0];const nx=AY.findIndex(r=>r[0]===s+1);nx>0?playFrom(nx):stopPlay()}
   else if(playI+1<AY.length)playFrom(playI+1);else stopPlay()};
 const plIcoon=()=>{$('#plPause svg').innerHTML=au.paused?'<path d="M8 5l11 7-11 7z"/>':'<path d="M8 5v14M16 5v14"/>'};au.onplay=au.onpause=plIcoon;
-function stopPlay(){plNr++;au.pause();plG=null;const o=playI;playI=-1;if(o>=0)paint(AY[o][2]);$('#player').classList.remove('on');document.body.classList.remove('plg')}
+function stopPlay(){plNr++;au.pause();if(plG&&!rc&&gdA>=0)gdMerk(-1,-1);plG=null;const o=playI;playI=-1;if(o>=0)paint(AY[o][2]);$('#player').classList.remove('on');document.body.classList.remove('plg')}
 $('#plStop').onclick=stopPlay;$('#plPause').onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
 $('#plNext').onclick=()=>{if(plG){if(plG.k+1<plG.x.d.length)gdSpeel(plG.g,plG.k+1)}else if(playI>=0&&playI+1<AY.length)playFrom(playI+1)};
 $('#plPrev').onclick=()=>{if(plG){if(plG.k>0)gdSpeel(plG.g,plG.k-1)}else if(playI>0)playFrom(playI-1)};
@@ -690,12 +707,21 @@ async function renderGed(id){const box=$('#pBody'),nog=()=>view==='gedicht-'+id;
   <div class="gk">${d.b.length?`<select id="gB" dir="rtl" aria-label="${t('tIndex')}">${d.b.map((b,i)=>`<option value="${i}">${esc(b)}</option>`).join('')}</select>`:''}<input id="gN" type="number" inputmode="numeric" min="1" max="${e.n}" placeholder="${t('gGa')}" aria-label="${t('gGa')}"></div>
   <div class="gv" id="gV" lang="ar">${d.v.map((v,i)=>{const h=d.b.length&&v[0]!==k?`<h3>${esc(d.b[k=v[0]])}</h3>`:'';return `${h}<div class="vs" data-i="${i}"><i>${ar(i+1)}</i><p>${esc(v[1])}</p><p>${esc(v[2])}</p></div>`}).join('')}</div>`;
   $('#gRc').onclick=()=>rc?rcStop():rcStart(-1,gd);
-  if($('#gLu'))$('#gLu').onclick=()=>gdSpeel(gd,gdDeel(gd,gdEerste()));
-  if($('#gW'))$('#gW').onchange=x=>{const v=plG?.g===gd?plG.x.d[plG.k][1]-1:-1;S.gq[id]=x.target.value;save();if(v>=0)gdSpeel(gd,gdDeel(gd,v),true)};
+  if($('#gLu'))$('#gLu').onclick=()=>gdVers(gd,gdEerste()+1);gdTijd(id);
+  if($('#gW'))$('#gW').onchange=x=>{const v=plG?.g===gd?plG.v:0;S.gq[id]=x.target.value;save();gdTijd(id);if(v){au.pause();gdWacht(gd,v)}};
   if($('#gB'))$('#gB').onchange=x=>gdNaar(d.v.findIndex(v=>v[0]===+x.target.value));
   $('#gN').onchange=x=>{const n=+x.target.value;if(n>=1&&n<=e.n)gdNaar(n-1)};
   $('#gV').onclick=x=>{const b=x.target.closest('.vs');if(b)gdSheet(+b.dataset.i)};
+  gdB=innerWidth;await gdPas();if(!nog())return;
   const p=S.gd[id]|0;if(p>0&&p<e.n)gdNaar(p)}
+/* regels passend maken: beide helften even breed, letter zo groot dat bijna elke helft op één regel past */
+const gdMeet=document.createElement('canvas').getContext('2d');
+async function gdPas(){const g=gd,box=$('#gV');if(!g||!box)return;
+  if(!g.br){try{await document.fonts.load('100px Amiri','بسم')}catch(e){}gdMeet.font='100px Amiri,serif';gdMeet.direction='rtl';g.br=g.d.v.map(v=>[v[1],v[2]].map(h=>gdMeet.measureText(h).width/100));if(gd!==g||!box.isConnected)return}
+  const l=g.br.flat().sort((a,b)=>a-b),p=l[Math.floor(l.length*.96)]*1.03,B=box.clientWidth,twee=B>=680,k=twee?(B-34-112-8)/2:B-30-8,f=Math.max(twee?22:20,Math.min(twee?30:29,k/p)),kol=Math.min(k,p*f);
+  box.classList.toggle('twee',twee);box.style.setProperty('--gf',f.toFixed(1)+'px');box.style.setProperty('--gk',Math.floor(kol)+'px');
+  const e=box.querySelectorAll('.vs');g.br.forEach((b,i)=>b.forEach((w,q)=>{const x=w*f*1.03/kol,p=e[i].children[q+1],m=x>1?Math.max(.72,1/x).toFixed(3)+'em':'';if(p.style.fontSize!==m){p.style.fontSize=m;p.style.lineHeight=m?1.9/parseFloat(m):''}}))}
+let gdB=0;addEventListener('resize',()=>{if(gd&&isGd(view)&&innerWidth!==gdB){gdB=innerWidth;const i=S.gd[gd.id]|0;gdPas().then(()=>gdNaar(i))}});
 const gdEl=i=>$('#gV')?.querySelector(`[data-i="${i}"]`);
 /* naar een vers; twee keer, omdat verzen buiten beeld pas bij het tonen hun echte hoogte krijgen */
 function gdNaar(i,boven=12){const ga=()=>{const e=gdEl(i),b=$('#pBody');if(e)b.scrollTop+=e.getBoundingClientRect().top-b.getBoundingClientRect().top-boven};ga();requestAnimationFrame(()=>{ga();requestAnimationFrame(ga)})}
@@ -704,7 +730,7 @@ let gdT=0;$('#pBody').addEventListener('scroll',()=>{clearTimeout(gdT);if(gd&&is
 function gdSheet(i){const g=gd,v=g.d.v[i];if(rc?.g){gdVanaf(i);return}
   openSheet(`<h3>${esc(gNaam(g.e))} · ${t('gGa')} ${num(i+1)}</h3><div class="atext" style="font-family:Amiri,serif">${esc(v[1])}<br>${esc(v[2])}</div><div class="acts"><button id="gS">${I.mic}${t('rcFrom')}</button>${GG[g.id]?`<button id="gL">${I.play}${t('luisterV')}</button>`:''}<button id="gC">${I.copy}${t('copy')}</button></div>`,()=>{
     $('#gS').onclick=()=>{closeSheet();rcStart(i,g)};
-    if($('#gL'))$('#gL').onclick=()=>{closeSheet();gdSpeel(g,gdDeel(g,i))};
+    if($('#gL'))$('#gL').onclick=()=>{closeSheet();gdVers(g,i+1)};
     $('#gC').onclick=async()=>{try{await navigator.clipboard.writeText(v[1]+' ... '+v[2]);toast(t('copied'))}catch(e){toast('—')}}})}
 const gdZeg=i=>rcZeg(i<0?'':`${gNaam(rc.g.e)} · ${t('gGa')} ${num(i+1)}`);
 function gdZoek(){const i=gdEerste(),n=rc.g.d.v.length;rc.v.naar(i,false,Math.min(n,i+12));gdMerk(-1,-1)}
