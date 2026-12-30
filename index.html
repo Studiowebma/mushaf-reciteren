@@ -163,7 +163,7 @@ label.btn input{display:none}
 .vs>i{grid-row:1/3;font:500 12px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--mut);padding-top:calc(var(--gf,24px)*.95 - 6px);text-align:start}
 .vs p{margin:0;text-align:start}
 .vs.nu{background:#1f9d6a14;content-visibility:visible}
-.vs .rcm{transition:left .16s ease-out,width .16s ease-out,opacity .2s}
+.vs .rcm{transition:left .1s ease-out,width .1s ease-out,opacity .2s}
 :root[data-theme=dark] .vs .rcm{background:#4fd39a40}
 .gv.twee .vs{grid-template-columns:34px var(--gk) var(--gk);gap:0 56px;contain-intrinsic-size:auto 66px}.gv.twee .vs>i{grid-row:1}
 body.rcg .recite{z-index:31}body.rcg .rcw{display:none}body.rcg .pb{padding-bottom:calc(var(--sb) + 45vh)}
@@ -208,7 +208,7 @@ body.ui .player{bottom:calc(var(--sb) + 118px)}
 /* reciteren: strook onderin met de aya en het woord waar je bent */
 .recite{position:fixed;left:0;right:0;bottom:0;z-index:24;background:var(--bind);color:#f6efdc;padding:8px 10px calc(var(--sb) + 8px);display:none;box-shadow:0 -6px 20px -10px #0009}
 .recite.on{display:block}body.rc #rd{bottom:calc(var(--sb) + 108px)}body.rc.inblad #rd{bottom:calc(var(--sb) + 60px)}body.inblad .rcw{display:none}
-.rcm{position:absolute;pointer-events:none;border-radius:7px;background:#1f9d6a33;transition:left .16s ease-out,width .16s ease-out,opacity .2s;opacity:0}body.night .rcm{background:#4fd39a40}body.rc .toast{z-index:71}
+.rcm{position:absolute;pointer-events:none;border-radius:7px;background:#1f9d6a33;transition:left .1s ease-out,width .1s ease-out,opacity .2s;opacity:0}body.night .rcm{background:#4fd39a40}body.rc .toast{z-index:71}
 .rcw{direction:rtl;font-family:"Amiri Quran",serif;font-size:23px;line-height:2;height:2em;overflow:hidden;white-space:nowrap;text-align:center;position:relative}
 .rcw span{padding:2px 5px;border-radius:8px;opacity:.55}.rcw .al{opacity:1}.rcw .nu{opacity:1;background:#4fd39a40}
 .rcb{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}.rcb #rcT{flex:1;font-size:14px;line-height:1.35}
@@ -224,7 +224,7 @@ body.ui .player{bottom:calc(var(--sb) + 118px)}
 <script src="woordplek.js"></script>
 <script>
 {
-const VERSIE='14 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='15 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -655,11 +655,12 @@ function rcMerk(i){if(i>=0){woorden(AY[i][2]);setTimeout(()=>woorden(AY[i][2]+1)
 function rcPage(p){if(!rc||!rc.v||rc.g||rc.om===p)return;rc.om=0;if(rcI>=0&&Math.abs(AY[rcI][2]-p)<1)return;rcZoek(p)}
 function rcZoek(p){rc.tempo?.wis();rc.v.naar(PG[p][0],false,PG[p][1]+1);rcOor?.postMessage({soort:'wis'});rcMerk(-1);rcWoorden(-1,-1);rcZeg('')}
 function rcVanaf(i){rc.tempo?.wis();rc.v.naar(i,true);rcOor?.postMessage({soort:'wis'});rcMerk(i);rcWoorden(i,-1);if(AY[i][2]!==cur){rc.om=AY[i][2];goPage(AY[i][2])}if(rcKlaar)rcZeg(rcNaam(i))}
+/* toon(...,0): alleen wat echt gehoord is, nooit vooruit schatten (liep voor op de stem) */
 function rcKlanken(d){if(!rc)return;rc.ms=rc.ms?rc.ms*.8+d.ms*.2:d.ms;const v=rc.v;v.stap(d.g);
   if(!v.gevonden)return;
-  if(rc.g){gdMerk(v.aya,rc.tempo.toon(performance.now(),d.ms+250,Date.now()-rc.luid<400));return}
+  if(rc.g){gdMerk(v.aya,rc.tempo.toon(performance.now(),0,Date.now()-rc.luid<400));return}
   if(v.aya!==rcI){rcMerk(v.aya);const p=AY[v.aya][2];if(p!==cur){rc.om=p;goPage(p)}}
-  const nu=performance.now(),w=rc.tempo.toon(nu,d.ms+250,Date.now()-rc.luid<400);
+  const nu=performance.now(),w=rc.tempo.toon(nu,0,Date.now()-rc.luid<400);
   if(rcW!==w){rcW=w;rcSchuif()}rcWoorden(v.aya,w);rcZeg(rcNaam(v.aya))}
 function rcWerker(){if(rcOor)return;rcOor=new Worker('reciteer-oor.js');
   rcOor.onmessage=e=>{const d=e.data;if(d.soort==='laden'){if(rc)rcZeg(t('rcLoad',{n:num(Math.round(d.deel*100))}))}
