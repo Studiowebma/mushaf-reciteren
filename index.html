@@ -210,6 +210,7 @@ body.ui .player{bottom:calc(var(--sb) + 118px)}
 .recite.on{display:block}body.rc #rd{bottom:calc(var(--sb) + 108px)}body.rc.inblad #rd{bottom:calc(var(--sb) + 60px)}body.inblad .rcw{display:none}
 .rcm{position:absolute;pointer-events:none;border-radius:7px;background:#1f9d6a33;transition:left .1s ease-out,width .1s ease-out,opacity .2s;opacity:0}body.night .rcm{background:#4fd39a40}body.rc .toast{z-index:71}
 /* overhoren: tekst weg, goed gezegde woorden verschijnen */
+.pg .ovm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 body.night .pg .ovm{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.95)}
 .rcm.mis,body.night .rcm.mis,:root[data-theme=dark] .vs .rcm.mis{background:#d8443055}
 body.ovh .vs p{color:transparent}body.ovh .vs.ok p,body.ovh .vs p .ok{color:var(--ink)}
@@ -224,13 +225,14 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="recIn" accept="audio/*" capture="user" hidden>
 
-<script src="reciteer.js?19"></script>
-<script src="gedicht.js?19"></script>
-<script src="overhoor.js?19"></script>
-<script src="woordplek.js?19"></script>
+<script src="reciteer.js?20"></script>
+<script src="gedicht.js?20"></script>
+<script src="overhoor.js?20"></script>
+<script src="woordplek.js?20"></script>
+<script src="inkt.js?20"></script>
 <script>
 {
-const VERSIE='19 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='20 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -641,12 +643,13 @@ function rcWoorden(i,w){const box=$('#rcW');if(rcWaar!==i){rcWaar=i;box.replaceC
   const n=sp[Math.max(0,w)];if(n){const a=n.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollLeft+=a.left+a.width/2-b.left-b.width/2}}
 /* plek van elk woord op bladzijde p uit de afbeelding halen (één keer per bladzijde) */
 const BASM=[[5530,1083,8880,2327],[4810,1083,5560,2327],[3530,1083,4790,2327],[1960,1083,3600,2327]];   // sierlijke basmala van Al-Fatiha
+async function bladPx(p){await document.fonts.load('40px "Amiri Quran"','بِسۡمِ').catch(()=>{});
+  const r=await fetch(img(p));if(!r.ok)throw 0;const im=await createImageBitmap(await r.blob()),[B,H]=p<3?[693,997]:[im.width/2,im.height],c=document.createElement('canvas');c.width=B;c.height=H;
+  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,p%2?0:-B,0,2*B,H);im.close();return{d:x.getImageData(0,0,B,H).data,B,H}}
+async function woordVak(p,{d,B,H}){const l=[];for(let i=PG[p][0];i<=PG[p][1];i++)l.push({r:RG[i][2],x:RG[i][0],w:Reciteer.woorden(AY[i][6])});
+  const u=await woordplekken(d,B,H,l);if(p===1)u[0]=BASM.map(b=>[...b]);return u}
 async function woorden(p){if(p in WP||p<1||p>604)return;WP[p]=null;
-  try{await document.fonts.load('40px "Amiri Quran"','بِسۡمِ').catch(()=>{});
-    const r=await fetch(img(p));if(!r.ok)throw 0;const im=await createImageBitmap(await r.blob()),[B,H]=p<3?[693,997]:[im.width/2,im.height],c=document.createElement('canvas');c.width=B;c.height=H;
-    const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,p%2?0:-B,0,2*B,H);im.close();
-    const l=[];for(let i=PG[p][0];i<=PG[p][1];i++)l.push({r:RG[i][2],x:RG[i][0],w:Reciteer.woorden(AY[i][6])});
-    const u=await woordplekken(x.getImageData(0,0,B,H).data,B,H,l);if(p===1)u[0]=BASM;WP[p]=u;ovMasker(p);if(rcI>=0&&AY[rcI][2]===p){rcToon();rcSchuif()}
+  try{const u=await woordVak(p,await bladPx(p));WP[p]??=u;if(rcI>=0&&AY[rcI][2]===p){rcToon();rcSchuif()}
   }catch(e){delete WP[p]}}
 /* staat het woord op de bladzijde, dan is de tekst onderin niet nodig */
 function rcToon(){const p=rcI>=0?AY[rcI][2]:cur;document.body.classList.toggle('inblad',rcI<0||!!WP[p]?.[rcI-PG[p][0]]?.length)}
@@ -660,7 +663,7 @@ function rcSchuif(){const p=rcI>=0?AY[rcI][2]:0,w=p&&rcW>=0?WP[p]?.[rcI-PG[p][0]
   s.top=top;s.height=(w[3]-w[1]-40)/100+'%';s.left=w[0]/100+'%';s.width=(w[2]-w[0])/100+'%';s.opacity=1;rcM.classList.toggle('mis',!!rc?.ov?.fout);if(nieuw){rcM.offsetWidth;s.transition=''}}
 function rcMerk(i){if(i>=0){woorden(AY[i][2]);setTimeout(()=>woorden(AY[i][2]+1),1500)}rcW=-1;const o=rcI;rcI=i;if(o>=0)paint(AY[o][2]);if(i>=0)paint(AY[i][2]);rcToon();rcSchuif()}
 /* zelf een andere bladzijde opzoeken tijdens het reciteren: daar opnieuw zoeken */
-function rcPage(p){if(!rc||!rc.v||rc.g||rc.om===p)return;rc.om=0;if(rcI>=0&&Math.abs(AY[rcI][2]-p)<1)return;rcZoek(p)}
+function rcPage(p){if(rc?.ov&&!rc.g)for(const q of[p,p+1,p-1])ovMasker(q);if(!rc||!rc.v||rc.g||rc.om===p)return;rc.om=0;if(rcI>=0&&Math.abs(AY[rcI][2]-p)<1)return;rcZoek(p)}
 function rcZoek(p){if(rc.ov)return ovZoek();rc.tempo?.wis();rc.v.naar(PG[p][0],false,PG[p][1]+1);rcOor?.postMessage({soort:'wis'});rcMerk(-1);rcWoorden(-1,-1);rcZeg('')}
 function rcVanaf(i){if(rc.ov)return ovNaar(i);rc.tempo?.wis();rc.v.naar(i,true);rcOor?.postMessage({soort:'wis'});rcMerk(i);rcWoorden(i,-1);if(AY[i][2]!==cur){rc.om=AY[i][2];goPage(AY[i][2])}if(rcKlaar)rcZeg(rcNaam(i))}
 /* toon(...,0): alleen wat echt gehoord is, nooit vooruit schatten (liep voor op de stem) */
@@ -689,18 +692,21 @@ function ovToon(){const o=rc.ov,a=o.aya,w=o.woord,k=o.fout?w:w-1;
 /* dekt op bladzijde p alles af wat nog niet gezegd is; versnummers en soeratitels blijven staan */
 /* per soera: waar de basmala ophoudt en de eerste regel begint, gemeten vanaf de bovenkant van die regel (de bladzijden verschillen) */
 const BSM=[0,-12,1,163,77,102,132,152,176,-12,12,67,28,132,79,111,39,73,76,176,8,173,77,19,-9,25,43,39,27,20,52,128,-19,-26,97,61,23,-26,8,23,131,97,194,59,142,5,-13,-57,114,25,142,27,58,15,59,76,-9,36,80,32,19,70,225,32,-40,29,135,125,68,56,59,42,121,97,54,-1,59,8,100,30,-12,66,-30,-23,37,104,-71,37,31,211,23,2,32,37,115,125,132,114,188,35,58,43,38,63,56,39,73,126,92,59,54,50,73,73,107];
+/* KM: per bladzijde bij welk woord elk stukje inkt hoort (inkt.js) */
+const KM={};
+async function ovKaart(p){if(p in KM)return;KM[p]=null;for(const q in KM)if(Math.abs(q-cur)>3)delete KM[q];
+  try{const x=await bladPx(p),[a0,a1]=PG[p],u=WP[p]||=await woordVak(p,x),l=[];
+    for(let i=a0;i<=a1;i++)l.push({x:RG[i][0],y:RG[i][1],r:RG[i][2],n:Reciteer.woorden(AY[i][6]).length,plek:u[i-a0],kop:p>1&&AY[i][1]===1,af:BSM[AY[i][0]]});
+    const k=inktkaart(x.d,x.B,x.H,l,p<3?[570,450]:[325,262]);
+    k.vak.forEach((b,w)=>{if(!b)return;let i=0;while(k.basis[i+1]<=w)i++;const q=u[i]?.[w-k.basis[i]];if(q){q[0]=b[0]-25;q[2]=b[1]+25}});   // het groene vlak past nu ook precies om het woord
+    KM[p]={K:k.K,B:k.B,H:k.H,basis:k.basis};ovMasker(p);rcSchuif()
+  }catch(e){delete KM[p]}}
+/* verbergt op bladzijde p alle woorden die nog niet gezegd zijn, letter voor letter; tot de indeling klaar is, is de bladzijde wit */
 function ovMasker(p){const pg=SL[p]?.querySelector('.pg'),o=rc?.ov;if(!pg)return;let m=pg.querySelector('.ovm');if(!o||rc.g||!PG[p]){m?.remove();return}
-  const[a0,a1]=PG[p],a=o.aya,w=o.woord;let dicht='',open='';const vak=(x0,y0,x1,y1)=>`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/>`;
-  const top=y=>{for(let i=a0;i<=a1;i++)if(AY[i][1]===1&&Math.abs(RG[i][2][1]-y)<150)return y+BSM[AY[i][0]];return y-12};
-  const rij=(x0,y0,x1,y1)=>{const y=top(y0);x0=x0<400?0:x0;x1=x1>9600?10000:x1;dicht+=vak(x0,y,x1,y1+12);
-    if(y>y0){if(x0<2100)dicht+=vak(x0,y0-12,Math.min(x1,2100),y1);if(x1>8050)dicht+=vak(Math.max(x0,8050),y0-12,x1,y1)}};   // naast de basmala wel helemaal afdekken
-  for(let i=o.zoek?a0:Math.max(a0,o.van,a);i<=a1;i++){const q=RG[i][2];for(let k=0;k<q.length;k+=4)rij(q[k],q[k+1],q[k+2],q[k+3]);
-    /* begint deze aya met een los woordje achter het vorige versnummer? dat zit niet in zijn vlakken */
-    if(i>a0&&!(i===a&&w)&&AY[i][1]>1){const[,my,v]=RG[i-1],in_=u=>{for(let k=0;k<u.length;k+=4)if(u[k+1]<my&&my<u[k+3])return k;return-1},k=in_(v);if(k>=0&&v[k]>=400&&in_(q)<0)rij(0,v[k+1],v[k],v[k+3])}
-    open+=`<ellipse cx="${RG[i][0]}" cy="${RG[i][1]}" rx="${p<3?480:350}" ry="${p<3?370:245}"/>`}
-  if(a>=a0&&a<=a1)(WP[p]?.[a-a0]||[]).slice(0,w).forEach(b=>{if(b)open+=vak(b[0],Math.min(b[1],top(b[1])),b[2],b[3])});
-  if(!m){pg.querySelector('.im').insertAdjacentHTML('afterend','<svg class="ovm" viewBox="0 0 10000 10000" preserveAspectRatio="none"></svg>');m=pg.querySelector('.ovm')}
-  m.innerHTML=`<mask id="ovm${p}" maskUnits="userSpaceOnUse" x="0" y="0" width="10000" height="10000"><g fill="#fff">${dicht}</g><g fill="#000">${open}</g></mask><rect width="10000" height="10000" fill="#fff" mask="url(#ovm${p})"/>`}
+  if(!m){m=document.createElement('canvas');m.className='ovm';m.width=m.height=1;const x=m.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1,1);pg.querySelector('.im').after(m)}
+  const k=KM[p];if(!k){if(Math.abs(p-cur)<2)ovKaart(p);return}
+  const q=AY[o.aya]?.[2]??605,T=o.zoek||p>q?0:p<q?1e9:k.basis[o.aya-PG[p][0]]+o.woord;if(m.k===k&&m.t===T)return;m.k=k;m.t=T;
+  m.width=k.B;m.height=k.H;const x=m.getContext('2d'),d=x.createImageData(k.B,k.H),u=new Uint32Array(d.data.buffer),K=k.K;for(let i=0;i<K.length;i++)if(!K[i]||K[i]>=T+2)u[i]=0xffffffff;x.putImageData(d,0,0)}
 function rcKlanken(d){if(!rc)return;if(rc.ov)return ovStap(d);rc.ms=rc.ms?rc.ms*.8+d.ms*.2:d.ms;const v=rc.v;v.stap(d.g);
   if(!v.gevonden)return;
   if(rc.g){gdMerk(v.aya,rc.tempo.toon(performance.now(),0,Date.now()-rc.luid<400));return}
