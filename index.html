@@ -153,7 +153,7 @@ label.btn input{display:none}
 .chips button.on{border-color:var(--gold);background:var(--gold2)}
 @media (max-width:600px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats .stat:last-child{grid-column:1/-1}.juz{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* gedichten */
-.gt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.gt .mid{flex:1;min-width:180px}.gt small{color:var(--mut);font-size:14px}@media(max-width:480px){.gt .mid{flex-basis:100%}.gt .btn{flex:1;justify-content:center}}
+.gt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.gt .mid{flex:1;min-width:180px}.gt small{color:var(--mut);font-size:14px}@media(max-width:480px){.gt .mid{flex-basis:100%}.gt{gap:8px}.gt .btn{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;min-height:62px;padding:8px 4px;font-size:14px;line-height:1.2;white-space:nowrap}}
 .card+.card{margin-top:12px}label.btn{display:inline-flex;align-items:center}
 .qsel{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px;font-size:16px}body.plg .player{z-index:31;bottom:calc(var(--sb) + 12px)}body.plg .pb{padding-bottom:calc(var(--sb) + 90px)}
 .gw{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}.gw span{color:var(--mut)}.gk{display:flex;gap:8px;margin:10px 0 4px}.gk select,.gk input{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px}.gk select{flex:1;font-family:Amiri,serif;font-size:18px}.gk input{width:96px}
@@ -225,14 +225,14 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="recIn" accept="audio/*" capture="user" hidden>
 
-<script src="reciteer.js?21"></script>
-<script src="gedicht.js?21"></script>
-<script src="overhoor.js?21"></script>
-<script src="woordplek.js?21"></script>
-<script src="inkt.js?21"></script>
+<script src="reciteer.js?22"></script>
+<script src="gedicht.js?22"></script>
+<script src="overhoor.js?22"></script>
+<script src="woordplek.js?22"></script>
+<script src="inkt.js?22"></script>
 <script>
 {
-const VERSIE='21 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='22 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
