@@ -27,6 +27,9 @@ class Overhoor{
   get aya(){return this.pos<this.E.length?this.A[this.pos]:this.S.length-1}
   get woord(){return this.pos<this.E.length?this.W[this.pos]:0}
   einde(p=this.pos){let e=p;while(e<this.E.length&&this.A[e]===this.A[p]&&this.W[e]===this.W[p])e++;return e}
+  /* begin hier; de plek is al herkend, dus een half gehoord eerste woord mag wegvallen. Geeft het aantal woorden dat al goed gezegd is */
+  begin(pos,g,t,n){let p=pos,r=0;for(let k=0;k<3&&p<this.E.length;k++){this.zet(p);this.los=true;if(r=this.stap(g,t,n))return r;p=this.einde(p)}
+    this.zet(pos);this.los=true;return 0}
   /* het woord toch laten zien (hulp); wie intussen al verder las, wordt meteen ingehaald */
   toon(){this.pos=this.einde();this.fout=false;this.eerste=false;this.los=true}
   /* geeft het aantal nieuwe goede woorden */

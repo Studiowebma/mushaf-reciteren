@@ -100,6 +100,14 @@ class Volger{
     if(j===null)return false;
     this.mis=0;this.vast=this.gevonden=true;const w=this.W[j-1],a=this.A[j-1],anders=a!==this.aya||w!==this.woord;
     this.pos=j;this.aya=a;this.woord=w;return anders}
+  /* waar begon de stem? eerste klank van het vers waar het gehoorde stuk mee begint, of van het woord als er midden in een vers is begonnen */
+  begin(gehoord){let H=kern(gehoord).slice(-40),k=0;const E=this.E,A=this.A,einde=this.pos;
+    for(const s of this.van===0||A[einde-1]<7?this.INTRO.slice(0,1):this.INTRO)for(let e=s.length-3;e<=H.length;e++)if(e>k&&this.score(H.slice(Math.max(0,e-s.length),e),s)>=.75)k=e;
+    if(H.length-k>=7)H=H.slice(k);
+    let p=einde-H.length;for(let q=0;q+10<=H.length;q+=5){const j=this.los(H.slice(q,q+10),einde-H.length-20,einde);if(j&&j[1]>=.5){p=j[0]-10;break}}
+    p=Math.max(0,Math.min(p,einde-1));let a=A[Math.min(p+4,einde-1)];
+    if(p-this.S[a]<=8)return this.S[a];
+    while(p>this.S[a]&&this.W[p-1]===this.W[p])p--;return p}
   pagina(H){return this.beste(H,this.van-30,this.tot+30,H.length>=18?.62:.72,H.length<18)}
   score(H,K){const v=this.E,p=this.vast;this.E=K;this.vast=false;const j=this.beste(H,0,K.length,-9);this.E=v;this.vast=p;return this.sc}
   overal(H){
