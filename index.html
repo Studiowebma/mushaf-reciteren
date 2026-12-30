@@ -225,14 +225,14 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="recIn" accept="audio/*" capture="user" hidden>
 
-<script src="reciteer.js?20"></script>
-<script src="gedicht.js?20"></script>
-<script src="overhoor.js?20"></script>
-<script src="woordplek.js?20"></script>
-<script src="inkt.js?20"></script>
+<script src="reciteer.js?21"></script>
+<script src="gedicht.js?21"></script>
+<script src="overhoor.js?21"></script>
+<script src="woordplek.js?21"></script>
+<script src="inkt.js?21"></script>
 <script>
 {
-const VERSIE='20 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='21 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -696,7 +696,7 @@ const BSM=[0,-12,1,163,77,102,132,152,176,-12,12,67,28,132,79,111,39,73,76,176,8
 const KM={};
 async function ovKaart(p){if(p in KM)return;KM[p]=null;for(const q in KM)if(Math.abs(q-cur)>3)delete KM[q];
   try{const x=await bladPx(p),[a0,a1]=PG[p],u=WP[p]||=await woordVak(p,x),l=[];
-    for(let i=a0;i<=a1;i++)l.push({x:RG[i][0],y:RG[i][1],r:RG[i][2],n:Reciteer.woorden(AY[i][6]).length,plek:u[i-a0],kop:p>1&&AY[i][1]===1,af:BSM[AY[i][0]]});
+    for(let i=a0;i<=a1;i++)l.push({x:RG[i][0],y:RG[i][1],r:RG[i][2],w:Reciteer.woorden(AY[i][6]),n:Reciteer.woorden(AY[i][6]).length,plek:u[i-a0],kop:p>1&&AY[i][1]===1,af:BSM[AY[i][0]]});
     const k=inktkaart(x.d,x.B,x.H,l,p<3?[570,450]:[325,262]);
     k.vak.forEach((b,w)=>{if(!b)return;let i=0;while(k.basis[i+1]<=w)i++;const q=u[i]?.[w-k.basis[i]];if(q){q[0]=b[0]-25;q[2]=b[1]+25}});   // het groene vlak past nu ook precies om het woord
     KM[p]={K:k.K,B:k.B,H:k.H,basis:k.basis};ovMasker(p);rcSchuif()
