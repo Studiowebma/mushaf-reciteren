@@ -38,7 +38,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 <style>
 .loading{position:fixed;inset:0;background:var(--bind);color:#f6efdc;display:grid;place-items:center;z-index:60;text-align:center;padding:20px}
-.loading .ar{font-family:"Amiri Quran",serif;font-size:44px;line-height:1.6}
+.loading .ar{font-family:"Amiri Quran",serif;font-size:min(44px,11.5vw);line-height:2.5;white-space:nowrap;margin-bottom:10px}
 .meter{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--gold);border-radius:8px}
 .loading .meter{width:220px;margin:14px auto 0;background:#ffffff22}
 </style>
@@ -225,14 +225,14 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="recIn" accept="audio/*" capture="user" hidden>
 
-<script src="reciteer.js?22"></script>
-<script src="gedicht.js?22"></script>
-<script src="overhoor.js?22"></script>
-<script src="woordplek.js?22"></script>
-<script src="inkt.js?22"></script>
+<script src="reciteer.js?23"></script>
+<script src="gedicht.js?23"></script>
+<script src="overhoor.js?23"></script>
+<script src="woordplek.js?23"></script>
+<script src="inkt.js?23"></script>
 <script>
 {
-const VERSIE='22 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='23 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
