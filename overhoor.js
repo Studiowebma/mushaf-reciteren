@@ -20,39 +20,51 @@ function vormen(P,volgend,begin){const u=[P],m=P.length,kort='َُِ',l=P[m-1];
   if(begin&&P[0]==='ء'&&m>=5&&!KL.has(P[2]))for(const v of u.slice())u.push(v.slice(2));               // verbindingshamza na de vorige aya
   return u}
 class Overhoor{
-  /* mag = toegestaan verschil per klank; bij het herhalen na een fout iets ruimer, omdat het model zich ook kan verhoren */
-  constructor(tekst,mag=.05,nog=.08){Object.assign(this,{E:tekst.E,A:tekst.A,W:tekst.W,S:tekst.S,mag,nog});this.naar(0)}
+  constructor(tekst){Object.assign(this,{E:tekst.E,A:tekst.A,W:tekst.W,S:tekst.S});this.naar(0)}
   /* pos = eerste klank van het woord dat nu aan de beurt is */
   naar(aya){this.zet(this.S[aya]);this.eerste=true;this.n=undefined}
-  zet(pos){this.pos=pos;this.na=-1e9;this.fout=false;this.sinds=1e9;this.eerste=false}
+  zet(pos){this.pos=pos;this.na=this.start=-1e9;this.fout=this.eerste=this.los=false}
   get aya(){return this.pos<this.E.length?this.A[this.pos]:this.S.length-1}
   get woord(){return this.pos<this.E.length?this.W[this.pos]:0}
   einde(p=this.pos){let e=p;while(e<this.E.length&&this.A[e]===this.A[p]&&this.W[e]===this.W[p])e++;return e}
-  /* het woord toch laten zien (hulp) */
-  toon(n){this.pos=this.einde();this.na=n??this.na;this.fout=false;this.sinds=1e9;this.eerste=false}
+  /* het woord toch laten zien (hulp); wie intussen al verder las, wordt meteen ingehaald */
+  toon(){this.pos=this.einde();this.fout=false;this.eerste=false;this.los=true}
   /* geeft het aantal nieuwe goede woorden */
   stap(g,t,n){const H=schoon(g,t);let goed=0;this.n=n;
     while(this.pos<this.E.length&&this.een(H,n))goed++;
-    if(goed){this.fout=false;this.sinds=1e9}
-    else{const m=this.einde()-this.pos,r=H.filter(h=>h.b>this.na+.5).length;if(!this.eerste&&!this.fout&&r>=m+5){this.fout=true;this.sinds=n}}
+    if(goed)this.fout=false;
+    else{const m=this.einde()-this.pos,r=H.filter(h=>h.b>this.na+.5).length;if(!this.eerste&&!this.fout&&(r>=m+Overhoor.VER+4||r>=Math.max(2,m-2)&&n-H[H.length-1].e>=150))this.fout=true}
     return goed}
-  een(H,n){let i0=H.findIndex(h=>h.b>this.na+.5);if(i0<0)return false;
-    const e=this.einde(),P=this.E.slice(this.pos,e),m=P.length,L=H.length,V=vormen(P,this.E[e]||'',this.pos===this.S[this.aya]);let best=null;
-    const vorig=this.E.slice(Math.max(0,this.pos-4),this.pos);
-    for(let s=i0;s<L;s++){
+  /* Is het volgende woord gezegd? Bijna precies goed: meteen. Minder goed verstaan: pas als de woorden erna wél kloppen
+     (dan is er gewoon doorgelezen). Een ander of overgeslagen woord lijkt er te weinig op en houdt hem tegen. */
+  een(H,n){const i0=H.findIndex(h=>h.b>this.na+.5);if(i0<0)return false;
+    const e=this.einde(),P=this.E.slice(this.pos,e),Q=this.E.slice(e,e+Overhoor.VER),V=vormen(P,this.E[e]||'',this.pos===this.S[this.aya]);
+    const vorig=this.E.slice(Math.max(0,this.pos-4),this.pos);let best=null;
+    for(let s=Math.max(0,i0-2);s<H.length;s++){const terug=s<i0;if(terug&&H[s].b<=this.start)continue;   // het vorige woord kan een klank te veel hebben gepakt
       /* sluit dit aan? direct erna, na een stilte, of na het herhalen van het vorige woord */
-      let vrij=s-i0<=2||H[s].b-H[s-1].e>=30;
-      if(!vrij&&vorig.length===4&&s-i0>=4){let c=0;for(let k=0;k<4;k++)c+=ruil(vorig[k],H[s-4+k].c);vrij=c<=1}
-      for(const v of V){const r=this.past(v,H,s,n,vrij);if(r&&(!best||r.q>best.q+.05||r.q>best.q-.01&&r.t>best.t&&r.s===best.s))best=r}}
-    if(!best)return false;this.na=best.t;this.pos=e;this.eerste=false;return true}
-  past(P,H,s,n,vrij){const m=P.length,L=Math.min(H.length-s,m+5);let D=new Float32Array(L+1);
+      let vrij=this.los||s<=i0||H[s].b-H[s-1].e>=30,over=0;
+      if(!vrij&&vorig.length===4&&s-i0>=4){let c=0;for(let k=0;k<4;k++)c+=ruil(vorig[k],H[s-4+k].c);vrij=c<=1.5}
+      if(!vrij){for(let k=i0;k<s;k++)over+=erbij(H[k].c);vrij=s-i0<=4}                                  // overgeslagen klanken tellen mee als verschil
+      for(const v of V){const r=this.past(v,Q,H,s,n,vrij,terug,over);if(r&&(!best||r.k<best.k-.05||r.k<best.k+.01&&r.s===best.s&&r.t>best.t))best=r}}
+    if(!best)return false;this.na=best.t;this.start=H[best.s].b;this.pos=e;this.eerste=this.los=false;return true}
+  past(P,Q,H,s,n,vrij,terug,over){const m=P.length,L=Math.min(H.length-s,m+5),K=Math.min(H.length-s,L+Q.length+4);let D=new Float32Array(L+1);
     for(let j=1;j<=L;j++)D[j]=D[j-1]+erbij(H[s+j-1].c);
-    for(let i=1;i<=m;i++){const N=new Float32Array(L+1),slot=i===m&&KL.has(P[i-1]);      // slotklinker valt weg bij stoppen
-      N[0]=D[0]+(slot?.05:weg(P[i-1]));for(let j=1;j<=L;j++)N[j]=Math.min(D[j-1]+ruil(P[i-1],H[s+j-1].c),D[j]+(slot?.05:weg(P[i-1])),N[j-1]+erbij(H[s+j-1].c));D=N}
-    let b=1;for(let j=2;j<=L;j++)if(D[j]<=D[b])b=j;if(!L)return null;
-    const c=D[b],q=1-c/m,na=H.length-s-b,af=c<=.15||na>=2||n-H[s+b-1].e>=25;
-    const p=H[s].b>this.sinds?this.nog:this.mag,mag=vrij?p*Math.max(m,3):Math.min(p,.12)*m;
-    return af&&c<=mag&&(vrij||m>=3)?{q,s,t:H[s+b-1].e}:null}
+    for(let i=1;i<=m;i++){const N=new Float32Array(L+1),g=i===m&&KL.has(P[i-1])?.05:weg(P[i-1]);      // slotklinker valt weg bij stoppen
+      N[0]=D[0]+g;for(let j=1;j<=L;j++)N[j]=Math.min(D[j-1]+ruil(P[i-1],H[s+j-1].c),D[j]+g,N[j-1]+erbij(H[s+j-1].c));D=N}
+    const u=Math.max(m,2.5),{RUIM,STEUN,MAG,SAMEN,STIL}=Overhoor;let best=null;
+    for(let b=1;b<=L;b++){const c=vrij?D[b]+over:D[b];if(c>RUIM*u)continue;const na=K-b;
+      let ok=!terug&&(c<=.15||c<=MAG*u&&(na>=2||n-H[s+b-1].e>=25)||c<=STIL*u&&na<2&&n-H[H.length-1].e>=60),steun=9;
+      for(const l of[Overhoor.NA,Overhoor.VER]){if(Q.length<l&&Q.length<4||na<Math.min(l,Q.length))continue;const x=this.vervolg(Q.slice(0,l),H,s+b,s+K)/Math.min(l,Q.length);if(x<=STEUN&&c/u+x<=SAMEN&&(H[s+b-1].e>this.na)){steun=Math.min(steun,x);ok=true}}
+      if(!vrij&&!(m>=3&&c<=MAG*m&&(c<=.05*m||steun<=STEUN)))ok=false;
+      const k=c/u+Math.min(steun,.6)*.5;if(ok&&(!best||k<best.k||k===best.k))best={k,s,t:H[s+b-1].e}}
+    return best}
+  /* hoe goed volgen de volgende klanken, vanaf plek a */
+  vervolg(Q,H,a,z){const L=z-a;let D=new Float32Array(L+1);for(let j=1;j<=L;j++)D[j]=D[j-1]+erbij(H[a+j-1].c);
+    for(const q of Q){const N=new Float32Array(L+1),g=weg(q);N[0]=D[0]+g;for(let j=1;j<=L;j++)N[j]=Math.min(D[j-1]+ruil(q,H[a+j-1].c),D[j]+g,N[j-1]+erbij(H[a+j-1].c));D=N}
+    return Math.min(...D)}
 }
+/* toegestaan verschil per klank: RUIM als het vervolg klopt (STEUN = vervolg, SAMEN = opgeteld), MAG zonder vervolg, STIL voor een adempauze;
+   NA/VER = hoeveel klanken vervolg (kort en lang) */
+Object.assign(Overhoor,{RUIM:.45,STEUN:.25,SAMEN:.5,MAG:.06,STIL:.25,NA:7,VER:14});
 Object.assign(Reciteer,{Overhoor});
 }

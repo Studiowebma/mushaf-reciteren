@@ -224,13 +224,13 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="recIn" accept="audio/*" capture="user" hidden>
 
-<script src="reciteer.js"></script>
-<script src="gedicht.js"></script>
-<script src="overhoor.js"></script>
-<script src="woordplek.js"></script>
+<script src="reciteer.js?18"></script>
+<script src="gedicht.js?18"></script>
+<script src="overhoor.js?18"></script>
+<script src="woordplek.js?18"></script>
 <script>
 {
-const VERSIE='17 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='18 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -668,7 +668,7 @@ function rcVanaf(i){if(rc.ov)return ovNaar(i);rc.tempo?.wis();rc.v.naar(i,true);
 const ovKnop=()=>{$('#rcO').textContent=t(rc?.ov?'ovT':'ov')};
 function ovAan(i=-1){if(!rc)return;if(!rc.v){rc.wil=true;return}const g=rc.g;
   if(i<0)i=g?(gdA>=0?gdA:gdEerste()):rcI>=0&&AY[rcI][2]===cur?rcI:PG[cur][0];
-  rc.ov=g?new Reciteer.Overhoor(g.tekst,.24,.3):new Reciteer.Overhoor(rcTekst);document.body.classList.add('ovh');ovKnop();ovNaar(i)}   // gedichten: het model hoort die minder precies
+  rc.ov=new Reciteer.Overhoor(g?g.tekst:rcTekst);document.body.classList.add('ovh');ovKnop();ovNaar(i)}
 function ovNaar(i){const o=rc.ov;o.naar(i);o.van=i;rcOor?.postMessage({soort:'wis'});if(rc.g)gdMerk(-1,-1);else rcMerk(-1);ovToon()}
 function ovUit(){document.body.classList.remove('ovh');$$('.ovm').forEach(e=>e.remove());$$('#gV .vs.ok').forEach(e=>e.classList.remove('ok'))}
 function ovStap(d){const o=rc.ov,f=o.fout;if(d.t&&(o.stap(d.g,d.t,d.n)||o.fout!==f))ovToon()}
@@ -717,7 +717,7 @@ async function rcStart(i=-1,g=null,ov=false){
 function rcRuim(x){x.str?.getTracks().forEach(k=>k.stop());x.ctx?.close().catch(()=>{});x.slaap?.release?.().catch(()=>{})}
 function rcStop(){if(!rc)return;const x=rc;rc=null;rcRuim(x);rcOor?.postMessage({soort:'wis'});rcMerk(-1);if(x.g)gdMerk(-1,-1);ovUit();rcWaar=-1;document.body.classList.remove('rc','rcg');$('#recite').classList.remove('on');$('#rcL').style.width=0}
 $('#bRc').onclick=()=>rc?rcStop():rcStart();$('#rcS').onclick=rcStop;
-$('#rcO').onclick=()=>{const o=rc?.ov;if(!o){ovAan();return}if(o.pos<o.E.length){o.toon(o.n);ovToon()}};
+$('#rcO').onclick=()=>{const o=rc?.ov;if(!o){ovAan();return}if(o.pos<o.E.length){o.toon();ovToon()}};
 addEventListener('pagehide',rcStop);
 
 /* ---------- gedichten ---------- */
