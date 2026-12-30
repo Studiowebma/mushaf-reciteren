@@ -164,7 +164,7 @@ label.btn input{display:none}
 .vs p{margin:0;text-align:start}
 .vs.nu{background:#1f9d6a14;content-visibility:visible}
 .vs .rcm{transition:left .16s ease-out,width .16s ease-out,opacity .2s}
-:root[data-theme=dark] .vs .rcm{background:#4fd39a40;box-shadow:inset 0 -3px 0 #4fd39a}
+:root[data-theme=dark] .vs .rcm{background:#4fd39a40}
 .gv.twee .vs{grid-template-columns:34px var(--gk) var(--gk);gap:0 56px;contain-intrinsic-size:auto 66px}.gv.twee .vs>i{grid-row:1}
 body.rcg .recite{z-index:31}body.rcg .rcw{display:none}body.rcg .pb{padding-bottom:calc(var(--sb) + 45vh)}
 </style>
@@ -208,9 +208,9 @@ body.ui .player{bottom:calc(var(--sb) + 118px)}
 /* reciteren: strook onderin met de aya en het woord waar je bent */
 .recite{position:fixed;left:0;right:0;bottom:0;z-index:24;background:var(--bind);color:#f6efdc;padding:8px 10px calc(var(--sb) + 8px);display:none;box-shadow:0 -6px 20px -10px #0009}
 .recite.on{display:block}body.rc #rd{bottom:calc(var(--sb) + 108px)}body.rc.inblad #rd{bottom:calc(var(--sb) + 60px)}body.inblad .rcw{display:none}
-.rcm{position:absolute;pointer-events:none;border-radius:7px;background:#1f9d6a33;box-shadow:inset 0 -3px 0 #1f9d6a;transition:left .16s ease-out,width .16s ease-out,opacity .2s;opacity:0}body.night .rcm{background:#4fd39a40;box-shadow:inset 0 -3px 0 #4fd39a}body.rc .toast{z-index:71}
+.rcm{position:absolute;pointer-events:none;border-radius:7px;background:#1f9d6a33;transition:left .16s ease-out,width .16s ease-out,opacity .2s;opacity:0}body.night .rcm{background:#4fd39a40}body.rc .toast{z-index:71}
 .rcw{direction:rtl;font-family:"Amiri Quran",serif;font-size:23px;line-height:2;height:2em;overflow:hidden;white-space:nowrap;text-align:center;position:relative}
-.rcw span{padding:2px 5px;border-radius:8px;opacity:.55}.rcw .al{opacity:1}.rcw .nu{opacity:1;background:#4fd39a40;box-shadow:inset 0 -3px 0 #4fd39a}
+.rcw span{padding:2px 5px;border-radius:8px;opacity:.55}.rcw .al{opacity:1}.rcw .nu{opacity:1;background:#4fd39a40}
 .rcb{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}.rcb #rcT{flex:1;font-size:14px;line-height:1.35}
 .rcb i{width:44px;height:6px;border-radius:6px;background:#ffffff2e;overflow:hidden;flex:none}.rcb i b{display:block;height:100%;width:0;background:#bfe8d4}
 .rcb button{background:#ffffff1f;padding:0 16px;font-weight:600}
@@ -224,7 +224,7 @@ body.ui .player{bottom:calc(var(--sb) + 118px)}
 <script src="woordplek.js"></script>
 <script>
 {
-const VERSIE='11 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='14 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
