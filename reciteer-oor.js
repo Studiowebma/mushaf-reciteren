@@ -27,7 +27,7 @@ async function hoor(){const wens=Math.max(150,kost?Math.min(GEWOON,500/kost-2*RA
   const o=r[sess.outputNames[0]],[,n,c]=o.dims,d=o.data,stap=T/n,grens=van>0?van+30:-1e9;let vorig=0;
   lijst=lijst.filter(k=>k[0]<=grens&&k[0]>tel-700);
   for(let t=0;t<n;t++){let b=0;for(let k=1;k<c;k++)if(d[t*c+k]>d[t*c+b])b=k;const w=van+(t+.5)*stap-RAND;if(b&&b!==vorig&&w>grens)lijst.push([w,KLANK[b-1]]);vorig=b}
-  postMessage({soort:'klanken',g:lijst.map(k=>k[1]),ms})}
+  postMessage({soort:'klanken',g:lijst.map(k=>k[1]),t:lijst.map(k=>k[0]),n:tel,ms})}
 /* Eerst al het wachtende geluid binnenhalen, dan pas rekenen: anders loopt een traag apparaat steeds verder achter. */
 let straks=0;
 function pomp(){if(straks||bezig||!sess||nieuw<12||frames.length<80)return;straks=setTimeout(async()=>{straks=0;bezig=true;
