@@ -225,14 +225,14 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="recIn" accept="audio/*" capture="user" hidden>
 
-<script src="reciteer.js?23"></script>
-<script src="gedicht.js?23"></script>
-<script src="overhoor.js?23"></script>
-<script src="woordplek.js?23"></script>
-<script src="inkt.js?23"></script>
+<script src="reciteer.js?24"></script>
+<script src="gedicht.js?24"></script>
+<script src="overhoor.js?24"></script>
+<script src="woordplek.js?24"></script>
+<script src="inkt.js?24"></script>
 <script>
 {
-const VERSIE='23 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='24 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -318,7 +318,7 @@ async function getJSON(url,onp){const r=await fetch(url);if(!r.ok)throw new Erro
 async function boot(){
   $('#loadMsg').textContent=t('load');
   try{
-    SUR=await getJSON('surahs.json');
+    SUR=await getJSON('surahs.json?24');
     RG=await getJSON('rg.json',g=>$('#loadBar').style.width=Math.min(25,g/14000)+'%');
     AY=await getJSON('ayat.json',g=>$('#loadBar').style.width=Math.min(100,25+g/20300)+'%');
   }catch(e){$('#loadMsg').textContent='⚠ '+e.message;return}
