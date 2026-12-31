@@ -196,7 +196,7 @@ body.ui .player{bottom:calc(var(--sb) + 118px)}
 .lr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:5px 2px;border-bottom:1px solid var(--line);text-align:start;background:none;border-radius:0;font-size:15px}
 .lr>.i{flex:none;color:var(--mut);width:22px}.lr>span:not(.ka){flex:1 1 auto;min-width:0;line-height:1.3}.lr small{display:block;color:var(--mut);font-size:13px}
 .lr select{flex:0 1 auto;max-width:210px;min-width:0}.ka{display:flex;gap:6px;flex:0 1 auto;min-width:0}.ka select:first-child{width:146px}.ka select:last-child{width:70px;flex:none}
-.lr[hidden],#rA[hidden],#lN[hidden]{display:none}
+.lr[hidden],#lN[hidden]{display:none}
 .eind{margin:8px 0 2px;justify-content:flex-end}.eind button{padding:0 10px;font-size:13px}
 .btn.groot{width:100%;min-height:52px;font-size:17px;margin-top:16px}
 .twee2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.twee2 button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:76px;display:grid;place-items:center;align-content:center;gap:6px;font-weight:500}.twee2 button.on{border:2px solid #1f9d6a;background:#1f9d6a1f}
@@ -234,16 +234,15 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 </style>
 <div class="recite" id="recite" role="region" aria-label="Reciteren"><div class="rcw" id="rcW" lang="ar"></div><div class="rcb"><i aria-hidden="true"><b id="rcL"></b></i><span id="rcT" role="status"></span><button id="rcO"></button><button id="rcS"></button></div></div>
 <div class="toast" id="toast" role="status"></div>
-<input type="file" id="recIn" accept="audio/*" capture="user" hidden>
 
-<script src="reciteer.js?25"></script>
-<script src="gedicht.js?25"></script>
-<script src="overhoor.js?25"></script>
-<script src="woordplek.js?25"></script>
-<script src="inkt.js?25"></script>
+<script src="reciteer.js?26"></script>
+<script src="gedicht.js?26"></script>
+<script src="overhoor.js?26"></script>
+<script src="woordplek.js?26"></script>
+<script src="inkt.js?26"></script>
 <script>
 {
-const VERSIE='25 (31-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='26 (31-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -270,47 +269,47 @@ page:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="m9
 
 /* ---------- translations ---------- */
 const T={
-nl:{tLu:'Luisteren',luVan:'Luisteren vanaf hier',vanA:'Van aya',totA:'T/m aya',eB:'Einde bladzijde',eS:'Einde soera',eJ:'Einde juz',hStuk:'Herhaal dit stuk',hAya:'Herhaal elke aya',niet:'Niet',eind:'∞ tot je stopt',speel:'Afspelen',pasT:'Toepassen',ronde:'Ronde {n}',rondeV:'Ronde {n} van {m}',tm:'t/m',aanp:'Aanpassen',soeraB:'Dit is een bestand van een hele soera. Een stuk herhalen kan alleen met losse aya-bestanden.',mee:'Meelezen',begin:'Begin',beginH:'Waar ik begin',beginA:'Bij een aya',start1:'Start',recBij:'Hoort bij {a}',soeraL:'Soera',ayaL:'Aya',tGed:'Gedichten',pakH:'Reservekopie',pakU:'Bewaar alle bladzijden van de mushaf als één bestand (ongeveer 90 MB). Doe dit op je computer.',pakK:'Bladzijden klaarzetten',pakB:'Bezig: {n}%',pakS:'Opslaan op dit apparaat',pakF:'Dat lukte niet. Probeer het opnieuw.',pakG:'Opgeslagen bij je downloads',g_fa:'Erfrecht',reciteur:'Reciteur',eigen:'Eigen bestanden',speelBlz:'Speel deze bladzijde',luister:'Luister',luisterV:'Luister naar dit deel',voordrager:'Voordrager',herhaalt:'herhaalt elk vers',onbek:'Naam onbekend',gStroom:'Kies een reciteur. Het geluid komt rechtstreeks van everyayah.com; daar is internet voor nodig.',gDicht:'Hier wordt geluid van andere sites geblokkeerd. Reciteurs en voordrachten rechtstreeks beluisteren kan alleen als deze app een eigen webadres heeft. Eigen mp3-bestanden werken hier wel.',gFout:'Het geluid kon niet laden. Heb je internet?',gVerzen:'verzen',gDeel:'eerste {n} van {m} verzen',gGa:'Vers',gVan:'van',gHint:'Kies een gedicht en tik op Reciteren: de app luistert mee en laat zien bij welk woord je bent. Tik op een vers om daar te beginnen.',g_tj:'Tajwied',g_qi:"Qira'aat",g_ha:'Hadithwetenschap',g_aq:'Geloofsleer',g_na:'Arabische grammatica',g_ma:'Logica',g_si:'Leven van de Profeet ﷺ',versie:'versie',tRc:'Reciteren',rcFrom:'Reciteren vanaf hier',ov:'Overhoren',ovT:'Toon woord',ovV:'Overhoren vanaf hier',rcStop:'Stop',rcLoad:'Spraakmodel laden: {n}% (eenmalig 38 MB)',rcNo:'De microfoon is hier niet beschikbaar. Heb je net toestemming gegeven, tik dan nog een keer op Reciteren. Lukt het niet, open deze pagina dan in Chrome of Safari in plaats van de Claude-app.',rcNoMic:'Geen microfoon gevonden.',rcErr:'Reciteren kon niet starten: {e}',load:'Koran wordt geladen…',tIndex:'Index',tMarks:'Bladwijzers',tProg:'Voortgang',tAudio:'Audio',tSet:'Instellingen',close:'Sluiten',
+nl:{tLu:'Luisteren',luVan:'Luisteren vanaf hier',vanA:'Van aya',totA:'T/m aya',eB:'Einde bladzijde',eS:'Einde soera',eJ:'Einde juz',hStuk:'Herhaal dit stuk',hAya:'Herhaal elke aya',niet:'Niet',eind:'∞ tot je stopt',speel:'Afspelen',pasT:'Toepassen',ronde:'Ronde {n}',rondeV:'Ronde {n} van {m}',tm:'t/m',aanp:'Aanpassen',soeraB:'Dit is een bestand van een hele soera. Een stuk herhalen kan alleen met losse aya-bestanden.',mee:'Meelezen',start1:'Start',soeraL:'Soera',ayaL:'Aya',tGed:'Gedichten',pakH:'Reservekopie',pakU:'Bewaar alle bladzijden van de mushaf als één bestand (ongeveer 90 MB). Doe dit op je computer.',pakK:'Bladzijden klaarzetten',pakB:'Bezig: {n}%',pakS:'Opslaan op dit apparaat',pakF:'Dat lukte niet. Probeer het opnieuw.',pakG:'Opgeslagen bij je downloads',g_fa:'Erfrecht',reciteur:'Reciteur',eigen:'Eigen bestanden',speelBlz:'Speel deze bladzijde',luister:'Luister',luisterV:'Luister naar dit deel',voordrager:'Voordrager',herhaalt:'herhaalt elk vers',onbek:'Naam onbekend',gStroom:'Kies een reciteur. Het geluid komt rechtstreeks van everyayah.com; daar is internet voor nodig.',gDicht:'Hier wordt geluid van andere sites geblokkeerd. Reciteurs en voordrachten rechtstreeks beluisteren kan alleen als deze app een eigen webadres heeft. Eigen mp3-bestanden werken hier wel.',gFout:'Het geluid kon niet laden. Heb je internet?',gVerzen:'verzen',gDeel:'eerste {n} van {m} verzen',gGa:'Vers',gVan:'van',gHint:'Kies een gedicht en tik op Reciteren: de app luistert mee en laat zien bij welk woord je bent. Tik op een vers om daar te beginnen.',g_tj:'Tajwied',g_qi:"Qira'aat",g_ha:'Hadithwetenschap',g_aq:'Geloofsleer',g_na:'Arabische grammatica',g_ma:'Logica',g_si:'Leven van de Profeet ﷺ',versie:'versie',tRc:'Reciteren',rcFrom:'Reciteren vanaf hier',ov:'Overhoren',ovT:'Toon woord',ovV:'Overhoren vanaf hier',rcStop:'Stop',rcLoad:'Spraakmodel laden: {n}% (eenmalig 38 MB)',rcNo:'De microfoon is hier niet beschikbaar. Heb je net toestemming gegeven, tik dan nog een keer op Reciteren. Lukt het niet, open deze pagina dan in Chrome of Safari in plaats van de Claude-app.',rcNoMic:'Geen microfoon gevonden.',rcErr:'Reciteren kon niet starten: {e}',load:'Koran wordt geladen…',tIndex:'Index',tMarks:'Bladwijzers',tProg:'Voortgang',tAudio:'Audio',tSet:'Instellingen',close:'Sluiten',
 surahs:"Soera's",juzs:'Juz',hizbs:'Hizb',searchPh:'Soera, paginanummer of Arabische woorden',filterPh:'Filter soera',ayahs:"Aya's",pages:"Pagina's",all:'Alle',
 perJuz:'Per juz',read:'Gelezen',memo:'Gememoriseerd',hifzSurah:'Memorisatie per soera',qari:'Qari',
 qariHint:'Voeg mp3-bestanden van een qari toe, per aya genoemd als 001001.mp3 (soera + aya, zoals op everyayah.com) of per soera als 001.mp3. Ze blijven op dit apparaat en spelen daarna offline. Tijdens het afspelen licht de aya op en slaat de mushaf zelf de pagina om.',
-addFiles:'Bestanden toevoegen',removeAll:'Alles verwijderen',myRec:'Mijn recitaties',recHint:'Tik op Reciteren en kies ‘Opname maken’. Je telefoon opent de recorder; de opname wordt aan die aya gekoppeld.',
+addFiles:'Bestanden toevoegen',removeAll:'Alles verwijderen',
 repeat:'Elke aya herhalen',repHint:'Handig bij memoriseren.',times:'×',
-page:'Pagina',juz:'Juz',hizb:'Hizb',ayahsN:"aya's",mecca:'Mekkaans',medina:'Medinaans',bmAyah:'Bladwijzer',memorized:'Gememoriseerd',playFrom:'Afspelen vanaf hier',record:'Opname maken',copy:'Tekst kopiëren',copied:'Gekopieerd',notePh:'Eigen notitie',color:'Kleur',recs:'Opnames bij deze aya',
+page:'Pagina',juz:'Juz',hizb:'Hizb',ayahsN:"aya's",mecca:'Mekkaans',medina:'Medinaans',bmAyah:'Bladwijzer',memorized:'Gememoriseerd',playFrom:'Afspelen vanaf hier',copy:'Tekst kopiëren',copied:'Gekopieerd',notePh:'Eigen notitie',color:'Kleur',recs:'Opnames bij deze aya',
 noBmA:'Nog geen aya-bladwijzers. Houd in de mushaf een aya ingedrukt om er een te maken.',noBmP:'Nog geen pagina-bladwijzers. Tik op de pagina en gebruik het bladwijzer-icoon bovenaan.',
 open:'Openen',remove:'Verwijderen',sure:'Zeker weten?',yes:'Ja',no:'Annuleren',cont:'Verder lezen',start:'Begin met lezen',pagesRead:"pagina's gelezen",ayahsMemo:"aya's gememoriseerd",khatms:'khatms voltooid',
 newKhatm:'Khatm voltooid, opnieuw beginnen',khatmHint:'Zet alle gelezen pagina’s terug op nul en telt één khatm.',allMemo:'Alles gememoriseerd',clear:'Wissen',pageMemo:'Hele pagina gememoriseerd',
-noAudio:'Geen qari-audio voor deze aya. Voeg bestanden toe onder Instellingen.',filesAdded:'{n} bestanden toegevoegd',qariStat:'{a} aya-bestanden en {s} soera-bestanden op dit apparaat.',qariNone:'Nog geen qari-audio toegevoegd.',noRec:'Nog geen opnames.',recSaved:'Opname opgeslagen',
+noAudio:'Geen qari-audio voor deze aya. Voeg bestanden toe onder Instellingen.',filesAdded:'{n} bestanden toegevoegd',qariStat:'{a} aya-bestanden en {s} soera-bestanden op dit apparaat.',qariNone:'Nog geen qari-audio toegevoegd.',
 lang:'Taal',display:'Weergave',fill:'Vult scherm',fit:'Passend',fillHint:'‘Vult scherm’ rekt de pagina tot de volledige hoogte. ‘Passend’ houdt de verhoudingen van de druk precies aan.',night:'Nachtmodus',showBm:'Bladwijzers kleuren op de pagina',autoRead:'Pagina automatisch als gelezen tellen na 20 seconden lezen',on:'Aan',off:'Uit',
 sync:'Opslag',syncOn:'Bladwijzers en voortgang worden bewaard in je account en zijn op elk apparaat gelijk.',syncOff:'Bladwijzers en voortgang worden op dit apparaat bewaard.',audioLocal:'Opnames en qari-audio staan alleen op dit apparaat.',
 noRes:'Geen resultaten',textRes:'In de tekst',goPage:'Naar pagina {p}',bmAdded:'Bladwijzer toegevoegd',bmRemoved:'Bladwijzer verwijderd',pageRead:'Pagina gelezen',playing:'Speelt af',notFile:'Geen herkende bestandsnamen',
 hintLong:'Tik om de knoppen te tonen. Houd een aya ingedrukt voor bladwijzer, memoriseren en audio.',pageBm:'Pagina-bladwijzer',pagesMemo:"pagina's volledig gememoriseerd",juzMemo:'Memorisatie per juz',ofPage:'van pagina'},
-en:{tLu:'Listen',luVan:'Listen from here',vanA:'From ayah',totA:'To ayah',eB:'End of page',eS:'End of surah',eJ:'End of juz',hStuk:'Repeat this part',hAya:'Repeat each ayah',niet:'No',eind:'∞ until you stop',speel:'Play',pasT:'Apply',ronde:'Round {n}',rondeV:'Round {n} of {m}',tm:'to',aanp:'Adjust',soeraB:'This is a whole-surah file. Repeating a part only works with separate ayah files.',mee:'Follow along',begin:'Start',beginH:'Where I begin',beginA:'At an ayah',start1:'Start',recBij:'Belongs to {a}',soeraL:'Surah',ayaL:'Ayah',tGed:'Poems',pakH:'Backup',pakU:'Save all pages of the mushaf as one file (about 90 MB). Do this on your computer.',pakK:'Prepare the pages',pakB:'Working: {n}%',pakS:'Save to this device',pakF:'That did not work. Please try again.',pakG:'Saved to your downloads',g_fa:'Inheritance',reciteur:'Reciter',eigen:'Own files',speelBlz:'Play this page',luister:'Listen',luisterV:'Listen to this part',voordrager:'Reciter',herhaalt:'repeats each verse',onbek:'Name unknown',gStroom:'Choose a reciter. The sound comes straight from everyayah.com, so you need internet.',gDicht:'Sound from other sites is blocked here. Listening to reciters directly only works when this app has its own web address. Your own mp3 files do work here.',gFout:'The sound could not load. Are you online?',gVerzen:'verses',gDeel:'first {n} of {m} verses',gGa:'Verse',gVan:'by',gHint:'Choose a poem and tap Recite: the app listens and shows which word you are at. Tap a verse to start there.',g_tj:'Tajwid',g_qi:"Qira’at",g_ha:'Hadith sciences',g_aq:'Creed',g_na:'Arabic grammar',g_ma:'Logic',g_si:'Life of the Prophet ﷺ',versie:'version',tRc:'Recite',rcFrom:'Recite from here',ov:'Test me',ovT:'Show word',ovV:'Test me from here',rcStop:'Stop',rcLoad:'Loading speech model: {n}% (38 MB, once)',rcNo:'The microphone is not available here. If you just allowed it, tap Recite again. If that fails, open this page in Chrome or Safari instead of the Claude app.',rcNoMic:'No microphone found.',rcErr:'Could not start: {e}',load:'Loading the Quran…',tIndex:'Index',tMarks:'Bookmarks',tProg:'Progress',tAudio:'Audio',tSet:'Settings',close:'Close',
+en:{tLu:'Listen',luVan:'Listen from here',vanA:'From ayah',totA:'To ayah',eB:'End of page',eS:'End of surah',eJ:'End of juz',hStuk:'Repeat this part',hAya:'Repeat each ayah',niet:'No',eind:'∞ until you stop',speel:'Play',pasT:'Apply',ronde:'Round {n}',rondeV:'Round {n} of {m}',tm:'to',aanp:'Adjust',soeraB:'This is a whole-surah file. Repeating a part only works with separate ayah files.',mee:'Follow along',start1:'Start',soeraL:'Surah',ayaL:'Ayah',tGed:'Poems',pakH:'Backup',pakU:'Save all pages of the mushaf as one file (about 90 MB). Do this on your computer.',pakK:'Prepare the pages',pakB:'Working: {n}%',pakS:'Save to this device',pakF:'That did not work. Please try again.',pakG:'Saved to your downloads',g_fa:'Inheritance',reciteur:'Reciter',eigen:'Own files',speelBlz:'Play this page',luister:'Listen',luisterV:'Listen to this part',voordrager:'Reciter',herhaalt:'repeats each verse',onbek:'Name unknown',gStroom:'Choose a reciter. The sound comes straight from everyayah.com, so you need internet.',gDicht:'Sound from other sites is blocked here. Listening to reciters directly only works when this app has its own web address. Your own mp3 files do work here.',gFout:'The sound could not load. Are you online?',gVerzen:'verses',gDeel:'first {n} of {m} verses',gGa:'Verse',gVan:'by',gHint:'Choose a poem and tap Recite: the app listens and shows which word you are at. Tap a verse to start there.',g_tj:'Tajwid',g_qi:"Qira’at",g_ha:'Hadith sciences',g_aq:'Creed',g_na:'Arabic grammar',g_ma:'Logic',g_si:'Life of the Prophet ﷺ',versie:'version',tRc:'Recite',rcFrom:'Recite from here',ov:'Test me',ovT:'Show word',ovV:'Test me from here',rcStop:'Stop',rcLoad:'Loading speech model: {n}% (38 MB, once)',rcNo:'The microphone is not available here. If you just allowed it, tap Recite again. If that fails, open this page in Chrome or Safari instead of the Claude app.',rcNoMic:'No microphone found.',rcErr:'Could not start: {e}',load:'Loading the Quran…',tIndex:'Index',tMarks:'Bookmarks',tProg:'Progress',tAudio:'Audio',tSet:'Settings',close:'Close',
 surahs:'Surahs',juzs:'Juz',hizbs:'Hizb',searchPh:'Surah, page number or Arabic words',filterPh:'Filter surahs',ayahs:'Ayahs',pages:'Pages',all:'All',
 perJuz:'By juz',read:'Read',memo:'Memorized',hifzSurah:'Memorization by surah',qari:'Reciter',
 qariHint:'Add a reciter’s mp3 files, per ayah named like 001001.mp3 (surah + ayah, as on everyayah.com) or per surah like 001.mp3. They stay on this device and play offline. While playing, the ayah lights up and the mushaf turns the page by itself.',
-addFiles:'Add files',removeAll:'Remove all',myRec:'My recitations',recHint:'Tap Recite and choose “Record”. Your phone opens its recorder; the recording is linked to that ayah.',
+addFiles:'Add files',removeAll:'Remove all',
 repeat:'Repeat each ayah',repHint:'Useful for memorizing.',times:'×',
-page:'Page',juz:'Juz',hizb:'Hizb',ayahsN:'ayahs',mecca:'Meccan',medina:'Medinan',bmAyah:'Bookmark',memorized:'Memorized',playFrom:'Play from here',record:'Record',copy:'Copy text',copied:'Copied',notePh:'Your note',color:'Colour',recs:'Recordings of this ayah',
+page:'Page',juz:'Juz',hizb:'Hizb',ayahsN:'ayahs',mecca:'Meccan',medina:'Medinan',bmAyah:'Bookmark',memorized:'Memorized',playFrom:'Play from here',copy:'Copy text',copied:'Copied',notePh:'Your note',color:'Colour',recs:'Recordings of this ayah',
 noBmA:'No ayah bookmarks yet. Press and hold an ayah in the mushaf to add one.',noBmP:'No page bookmarks yet. Tap the page and use the bookmark icon at the top.',
 open:'Open',remove:'Remove',sure:'Are you sure?',yes:'Yes',no:'Cancel',cont:'Continue reading',start:'Start reading',pagesRead:'pages read',ayahsMemo:'ayahs memorized',khatms:'khatms completed',
 newKhatm:'Khatm completed, start again',khatmHint:'Resets all read pages and counts one khatm.',allMemo:'All memorized',clear:'Clear',pageMemo:'Whole page memorized',
-noAudio:'No reciter audio for this ayah. Add files under Settings.',filesAdded:'{n} files added',qariStat:'{a} ayah files and {s} surah files on this device.',qariNone:'No reciter audio added yet.',noRec:'No recordings yet.',recSaved:'Recording saved',
+noAudio:'No reciter audio for this ayah. Add files under Settings.',filesAdded:'{n} files added',qariStat:'{a} ayah files and {s} surah files on this device.',qariNone:'No reciter audio added yet.',
 lang:'Language',display:'Display',fill:'Fill screen',fit:'Fit',fillHint:'“Fill screen” stretches the page to the full height. “Fit” keeps the printed proportions exactly.',night:'Night mode',showBm:'Colour bookmarks on the page',autoRead:'Count a page as read after 20 seconds of reading',on:'On',off:'Off',
 sync:'Storage',syncOn:'Bookmarks and progress are saved to your account and match on every device.',syncOff:'Bookmarks and progress are saved on this device.',audioLocal:'Recordings and reciter audio stay on this device only.',
 noRes:'No results',textRes:'In the text',goPage:'Go to page {p}',bmAdded:'Bookmark added',bmRemoved:'Bookmark removed',pageRead:'Page read',playing:'Playing',notFile:'No recognised file names',
 hintLong:'Tap to show the controls. Press and hold an ayah for bookmark, memorizing and audio.',pageBm:'Page bookmark',pagesMemo:'pages fully memorized',juzMemo:'Memorization by juz',ofPage:'of page'},
-ar:{tLu:'استماع',luVan:'استماع من هنا',vanA:'من آية',totA:'إلى آية',eB:'آخر الصفحة',eS:'آخر السورة',eJ:'آخر الجزء',hStuk:'تكرار المقطع',hAya:'تكرار كل آية',niet:'لا',eind:'∞ حتى توقفه',speel:'تشغيل',pasT:'تطبيق',ronde:'الدورة {n}',rondeV:'الدورة {n} من {m}',tm:'إلى',aanp:'تعديل',soeraB:'هذا ملف سورة كاملة. تكرار مقطع يحتاج إلى ملفات آيات منفصلة.',mee:'متابعة',begin:'البداية',beginH:'حيث أبدأ',beginA:'من آية',start1:'ابدأ',recBij:'مرتبط بـ {a}',soeraL:'السورة',ayaL:'الآية',tGed:'المتون',pakH:'نسخة احتياطية',pakU:'احفظ كل صفحات المصحف في ملف واحد (نحو 90 م.ب). افعل ذلك على حاسوبك.',pakK:'تجهيز الصفحات',pakB:'جارٍ العمل: {n}%',pakS:'حفظ على هذا الجهاز',pakF:'لم ينجح ذلك. حاول مرة أخرى.',pakG:'حُفظ في التنزيلات',g_fa:'الفرائض',reciteur:'القارئ',eigen:'ملفاتي',speelBlz:'تشغيل هذه الصفحة',luister:'استماع',luisterV:'استمع إلى هذا الجزء',voordrager:'القارئ',herhaalt:'مع التكرار',onbek:'غير معروف',gStroom:'اختر قارئاً. يأتي الصوت مباشرة من everyayah.com ويحتاج إلى الإنترنت.',gDicht:'الصوت من المواقع الأخرى محجوب هنا. الاستماع المباشر يعمل فقط إذا كان للتطبيق عنوان خاص. ملفاتك تعمل هنا.',gFout:'تعذر تحميل الصوت. هل أنت متصل بالإنترنت؟',gVerzen:'بيت',gDeel:'أول {n} من {m} بيت',gGa:'البيت',gVan:'',gHint:'اختر متناً واضغط «تلاوة»: يتابعك التطبيق ويبيّن الكلمة التي وصلت إليها. اضغط على بيت للبدء منه.',g_tj:'التجويد',g_qi:'القراءات',g_ha:'علوم الحديث',g_aq:'العقيدة',g_na:'النحو',g_ma:'المنطق',g_si:'السيرة',versie:'الإصدار',tRc:'تلاوة',rcFrom:'التلاوة من هنا',ov:'تسميع',ovT:'أظهر الكلمة',ovV:'التسميع من هنا',rcStop:'إيقاف',rcLoad:'تحميل نموذج الصوت: {n}% (مرة واحدة، 38 م.ب)',rcNo:'الميكروفون غير متاح هنا. إن سمحت به للتو فاضغط «تلاوة» مرة أخرى، وإلا فافتح الصفحة في كروم أو سفاري.',rcNoMic:'لا يوجد ميكروفون.',rcErr:'تعذر البدء: {e}',load:'جارٍ تحميل القرآن…',tIndex:'الفهرس',tMarks:'العلامات',tProg:'التقدم',tAudio:'الصوت',tSet:'الإعدادات',close:'إغلاق',
+ar:{tLu:'استماع',luVan:'استماع من هنا',vanA:'من آية',totA:'إلى آية',eB:'آخر الصفحة',eS:'آخر السورة',eJ:'آخر الجزء',hStuk:'تكرار المقطع',hAya:'تكرار كل آية',niet:'لا',eind:'∞ حتى توقفه',speel:'تشغيل',pasT:'تطبيق',ronde:'الدورة {n}',rondeV:'الدورة {n} من {m}',tm:'إلى',aanp:'تعديل',soeraB:'هذا ملف سورة كاملة. تكرار مقطع يحتاج إلى ملفات آيات منفصلة.',mee:'متابعة',start1:'ابدأ',soeraL:'السورة',ayaL:'الآية',tGed:'المتون',pakH:'نسخة احتياطية',pakU:'احفظ كل صفحات المصحف في ملف واحد (نحو 90 م.ب). افعل ذلك على حاسوبك.',pakK:'تجهيز الصفحات',pakB:'جارٍ العمل: {n}%',pakS:'حفظ على هذا الجهاز',pakF:'لم ينجح ذلك. حاول مرة أخرى.',pakG:'حُفظ في التنزيلات',g_fa:'الفرائض',reciteur:'القارئ',eigen:'ملفاتي',speelBlz:'تشغيل هذه الصفحة',luister:'استماع',luisterV:'استمع إلى هذا الجزء',voordrager:'القارئ',herhaalt:'مع التكرار',onbek:'غير معروف',gStroom:'اختر قارئاً. يأتي الصوت مباشرة من everyayah.com ويحتاج إلى الإنترنت.',gDicht:'الصوت من المواقع الأخرى محجوب هنا. الاستماع المباشر يعمل فقط إذا كان للتطبيق عنوان خاص. ملفاتك تعمل هنا.',gFout:'تعذر تحميل الصوت. هل أنت متصل بالإنترنت؟',gVerzen:'بيت',gDeel:'أول {n} من {m} بيت',gGa:'البيت',gVan:'',gHint:'اختر متناً واضغط «تلاوة»: يتابعك التطبيق ويبيّن الكلمة التي وصلت إليها. اضغط على بيت للبدء منه.',g_tj:'التجويد',g_qi:'القراءات',g_ha:'علوم الحديث',g_aq:'العقيدة',g_na:'النحو',g_ma:'المنطق',g_si:'السيرة',versie:'الإصدار',tRc:'تلاوة',rcFrom:'التلاوة من هنا',ov:'تسميع',ovT:'أظهر الكلمة',ovV:'التسميع من هنا',rcStop:'إيقاف',rcLoad:'تحميل نموذج الصوت: {n}% (مرة واحدة، 38 م.ب)',rcNo:'الميكروفون غير متاح هنا. إن سمحت به للتو فاضغط «تلاوة» مرة أخرى، وإلا فافتح الصفحة في كروم أو سفاري.',rcNoMic:'لا يوجد ميكروفون.',rcErr:'تعذر البدء: {e}',load:'جارٍ تحميل القرآن…',tIndex:'الفهرس',tMarks:'العلامات',tProg:'التقدم',tAudio:'الصوت',tSet:'الإعدادات',close:'إغلاق',
 surahs:'السور',juzs:'الأجزاء',hizbs:'الأحزاب',searchPh:'سورة أو رقم صفحة أو كلمات',filterPh:'تصفية السور',ayahs:'الآيات',pages:'الصفحات',all:'الكل',
 perJuz:'حسب الجزء',read:'مقروء',memo:'محفوظ',hifzSurah:'الحفظ حسب السورة',qari:'القارئ',
 qariHint:'أضف ملفات mp3 لقارئ، لكل آية باسم مثل 001001.mp3 (السورة + الآية كما في everyayah.com) أو لكل سورة مثل 001.mp3. تبقى على هذا الجهاز وتعمل دون اتصال. أثناء التشغيل تُظلَّل الآية ويقلب المصحف الصفحة تلقائياً.',
-addFiles:'إضافة ملفات',removeAll:'حذف الكل',myRec:'تلاواتي',recHint:'اضغط على «تلاوة» واختر «تسجيل». يفتح هاتفك المسجّل وتُربط التلاوة بتلك الآية.',
+addFiles:'إضافة ملفات',removeAll:'حذف الكل',
 repeat:'تكرار كل آية',repHint:'مفيد للحفظ.',times:'×',
-page:'صفحة',juz:'جزء',hizb:'حزب',ayahsN:'آية',mecca:'مكية',medina:'مدنية',bmAyah:'علامة',memorized:'محفوظة',playFrom:'تشغيل من هنا',record:'تسجيل',copy:'نسخ النص',copied:'تم النسخ',notePh:'ملاحظتك',color:'اللون',recs:'تسجيلات هذه الآية',
+page:'صفحة',juz:'جزء',hizb:'حزب',ayahsN:'آية',mecca:'مكية',medina:'مدنية',bmAyah:'علامة',memorized:'محفوظة',playFrom:'تشغيل من هنا',copy:'نسخ النص',copied:'تم النسخ',notePh:'ملاحظتك',color:'اللون',recs:'تسجيلات هذه الآية',
 noBmA:'لا توجد علامات آيات بعد. اضغط مطولاً على آية في المصحف لإضافة علامة.',noBmP:'لا توجد علامات صفحات بعد. اضغط على الصفحة واستخدم أيقونة العلامة في الأعلى.',
 open:'فتح',remove:'حذف',sure:'هل أنت متأكد؟',yes:'نعم',no:'إلغاء',cont:'متابعة القراءة',start:'ابدأ القراءة',pagesRead:'صفحة مقروءة',ayahsMemo:'آية محفوظة',khatms:'ختمات مكتملة',
 newKhatm:'اكتملت الختمة، ابدأ من جديد',khatmHint:'يعيد الصفحات المقروءة إلى الصفر ويحسب ختمة واحدة.',allMemo:'حُفظت كلها',clear:'مسح',pageMemo:'حفظ الصفحة كاملة',
-noAudio:'لا يوجد صوت لهذه الآية. أضف ملفات من الإعدادات.',filesAdded:'أُضيف {n} ملف',qariStat:'{a} ملف آيات و{s} ملف سور على هذا الجهاز.',qariNone:'لم يُضف صوت قارئ بعد.',noRec:'لا توجد تسجيلات بعد.',recSaved:'حُفظ التسجيل',
+noAudio:'لا يوجد صوت لهذه الآية. أضف ملفات من الإعدادات.',filesAdded:'أُضيف {n} ملف',qariStat:'{a} ملف آيات و{s} ملف سور على هذا الجهاز.',qariNone:'لم يُضف صوت قارئ بعد.',
 lang:'اللغة',display:'العرض',fill:'ملء الشاشة',fit:'ملائم',fillHint:'«ملء الشاشة» يمدّ الصفحة إلى كامل الارتفاع. «ملائم» يحافظ على نسب الطبعة تماماً.',night:'الوضع الليلي',showBm:'تلوين العلامات على الصفحة',autoRead:'احتساب الصفحة مقروءة بعد ٢٠ ثانية من القراءة',on:'تشغيل',off:'إيقاف',
 sync:'الحفظ',syncOn:'تُحفظ العلامات والتقدم في حسابك وتتطابق على كل جهاز.',syncOff:'تُحفظ العلامات والتقدم على هذا الجهاز.',audioLocal:'التسجيلات وصوت القارئ على هذا الجهاز فقط.',
 noRes:'لا نتائج',textRes:'في النص',goPage:'إلى صفحة {p}',bmAdded:'أُضيفت العلامة',bmRemoved:'حُذفت العلامة',pageRead:'قُرئت الصفحة',playing:'يُشغَّل',notFile:'لا أسماء ملفات معروفة',
@@ -338,7 +337,7 @@ async function getJSON(url,onp){const r=await fetch(url);if(!r.ok)throw new Erro
 async function boot(){
   $('#loadMsg').textContent=t('load');
   try{
-    SUR=await getJSON('surahs.json?25');
+    SUR=await getJSON('surahs.json?26');
     RG=await getJSON('rg.json',g=>$('#loadBar').style.width=Math.min(25,g/14000)+'%');
     AY=await getJSON('ayat.json',g=>$('#loadBar').style.width=Math.min(100,25+g/20300)+'%');
   }catch(e){$('#loadMsg').textContent='⚠ '+e.message;return}
@@ -466,12 +465,12 @@ async function ayahSheet(i){
 let wn=0;
 
 /* ---------- panels (hash routes so the phone's back button closes them) ---------- */
-const VIEWS={index:'tIndex',prog:'tProg',recs:'myRec',set:'tSet',gedichten:'tGed'};
+const VIEWS={index:'tIndex',prog:'tProg',set:'tSet',gedichten:'tGed'};
 const isGd=h=>/^gedicht-[a-z]+$/.test(h),isV=h=>!!VIEWS[h]||isGd(h);
 let view='';
 function route(){const h=location.hash.slice(1);if(rc?.g&&h!=='gedicht-'+rc.g.id)rcStop();if(isV(h))showView(h);else{view='';$('#panel').classList.remove('open')}}
 function showView(h){{view=h;$('#pTitle').textContent=isGd(h)?'':t(VIEWS[h]);$('#panel').classList.add('open');document.body.classList.remove('ui');
-    (({index:renderIndex,prog:renderProg,recs:renderRecs,set:renderSet,gedichten:renderGeds})[h]||(()=>renderGed(h.slice(8))))();$('#pBody').scrollTop=0;setTimeout(()=>$('#pClose').focus({preventScroll:true}),260)}}
+    (({index:renderIndex,prog:renderProg,set:renderSet,gedichten:renderGeds})[h]||(()=>renderGed(h.slice(8))))();$('#pBody').scrollTop=0;setTimeout(()=>$('#pClose').focus({preventScroll:true}),260)}}
 addEventListener('hashchange',route);
 let pushed=false;
 const openPanel=v=>{showView(v);if(location.hash!=='#'+v){pushed=!isV(location.hash.slice(1));try{location.hash=v}catch(e){pushed=false}}};
@@ -664,25 +663,17 @@ function luSheet(i=-1){const bezig=playI>=0&&plR&&i<0,p=PG[i>=0?AY[i][2]:cur];le
     $('#lGo').onclick=()=>{const n=+$('#lR').value,h=+$('#lH').value,wie=$('#lQ')?.value,anders=wie!==undefined&&wie!==(q0?q0[0]:'eigen'),rep0=S.rep|0;S.repS=n;S.rep=h;if(wie!==undefined)S.qari=wie;save();closeSheet();
       if(bezig&&playI>=0&&a===plR.a&&playI<=b){plR={a,b,n,k:n?Math.min(plR.k,n):plR.k};if(rep0!==h)repLeft=h-1;anders?playFrom(playI):plLabel();return}   // gewoon doorspelen waar je was
       plStuk(a,b,n)}},'l')}
-async function rcSheet(i=-1){let a=i>=0?i:PG[cur][0],kies=i>=0;const n=(await recList()).length;
-  openSheet(`<h3 class="mid">${t('tRc')}</h3>
+/* i: lang ingedrukte aya om te beginnen; anders zoekt de app zelf waar je bent */
+function rcSheet(i=-1){
+  openSheet(`<h3 class="mid">${t('tRc')}${i>=0?` <small class="hint">· ${esc(rcNaam(i))}</small>`:''}</h3>
   <div class="twee2" id="rK"><button data-k="m">${I.oogo}${t('mee')}</button><button data-k="o">${I.oog}${t('ov')}</button></div>
-  ${rij(I.van,t('begin'),keus('rB',[['h',t('beginH')],['a',t('beginA')]],kies?'a':'h',t('begin')))}
-  <div id="rA">${rij('<i class="i"></i>',t('ayaL'),kiesA('rv',a))}</div>
-  <button class="lr" id="rO">${I.rec}<span>${t('record')}<small></small></span>${I.go}</button>
-  <button class="lr" id="rM">${I.lijst}<span>${t('myRec')}</span><b id="rMn">${num(n)}</b>${I.go}</button>
   <button class="btn groot" id="rGo">${I.mic}${t('start1')}</button>`,()=>{
-    const toon=()=>{kiesZet('rv',a);$('#rA').hidden=!kies;$('#rO small').textContent=t('recBij',{a:rcNaam(a)});$$('#rK button').forEach(b=>{const o=b.dataset.k===S.rcK;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)})};toon();
+    const toon=()=>$$('#rK button').forEach(b=>{const o=b.dataset.k===S.rcK;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});toon();
     $('#rK').onclick=e=>{const b=e.target.closest('button');if(b){S.rcK=b.dataset.k;save();toon()}};
-    $('#rB').onchange=e=>{kies=e.target.value==='a';toon()};kiesBind('rv',false,n=>{a=n;toon()});
-    $('#rO').onclick=()=>{recCtx={s:AY[a][0],a:AY[a][1],p:AY[a][2]};$('#recIn').click()};
-    $('#rM').onclick=()=>{closeSheet();openPanel('recs')};
-    $('#rGo').onclick=()=>{closeSheet();rcStart(kies?a:-1,null,S.rcK==='o')}},'r')}
+    $('#rGo').onclick=()=>{closeSheet();rcStart(i,null,S.rcK==='o')}},'r')}
 $('#bLu').onclick=()=>luSheet();
 
-/* ---------- mijn opnames en eigen geluidsbestanden ---------- */
-async function renderRecs(){const rs=await recList();if(view!=='recs')return;
-  $('#pBody').innerHTML=`<p class="hint">${t('recHint')}</p><div id="recs" class="list">${rs.length?rs.map(recRow).join(''):`<div class="empty">${t('noRec')}</div>`}</div>`;bindRecRows($('#recs'))}
+/* ---------- eigen geluidsbestanden ---------- */
 async function eigenSet(){const ks=await keys('qari'),box=$('#eigenBox');if(!box)return;const na=ks.filter(k=>String(k).length===6).length,ns=ks.length-na;
   box.innerHTML=`<h3>${t('eigen')}</h3><p class="hint">${t('qariHint')}</p><p class="hint"><b>${ks.length?t('qariStat',{a:num(na),s:num(ns)}):t('qariNone')}</b></p>
     <div class="fld"><label class="btn bestand"><input type="file" id="qariIn" accept="audio/mpeg,audio/*,.mp3" multiple><span>${t('addFiles')}</span></label>${ks.length?`<button class="btn ghost" id="qariDel">${t('removeAll')}</button>`:''}</div><div id="qariConf"></div>`;
@@ -695,9 +686,6 @@ async function bindRecRows(root){for(const el of root.querySelectorAll('.rec')){
   if(!recUrls.has(id))recUrls.set(id,URL.createObjectURL(x.blob));el.querySelector('audio').src=recUrls.get(id);
   el.querySelector('[data-rgo]').onclick=()=>{closeSheet();const i=IDX[x.s+':'+x.a];openAt(x.p,i)};
   el.querySelector('[data-rdel]').onclick=()=>{const c=el.querySelector('[data-conf]');c.innerHTML=`<div class="confirm"><b style="flex:1">${t('sure')}</b><button class="btn warn">${t('yes')}</button><button class="btn ghost">${t('no')}</button></div>`;const[y,n]=c.querySelectorAll('button');y.onclick=async()=>{await del('rec',id);el.remove()};n.onclick=()=>c.innerHTML=''}}}
-let recCtx=null;
-$('#recIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!recCtx)return;const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  await put('rec',id,{id,blob:f,s:recCtx.s,a:recCtx.a,p:recCtx.p,t:Date.now()});toast(t('recSaved'));if(vel==='a'&&selI>=0)ayahSheet(selI);else if(vel==='r')$('#rMn').textContent=num((await recList()).length)};
 
 /* ---------- reciteren: microfoon -> worker (klanken) -> volger -> aya oplichten en omslaan ---------- */
 let rc=null,rcOor=null,rcKlaar=false,rcTekst=null,rcWaar=-1;
