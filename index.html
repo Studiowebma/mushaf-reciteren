@@ -237,14 +237,14 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 <div class="recite" id="recite" role="region" aria-label="Reciteren"><div class="rcw" id="rcW" lang="ar"></div><div class="rcb"><i aria-hidden="true"><b id="rcL"></b></i><span id="rcT" role="status"></span><button id="rcO"></button><button id="rcS"></button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="reciteer.js?28"></script>
-<script src="gedicht.js?28"></script>
-<script src="overhoor.js?28"></script>
-<script src="woordplek.js?28"></script>
-<script src="inkt.js?28"></script>
+<script src="reciteer.js?29"></script>
+<script src="gedicht.js?29"></script>
+<script src="overhoor.js?29"></script>
+<script src="woordplek.js?29"></script>
+<script src="inkt.js?29"></script>
 <script>
 {
-const VERSIE='28 (31-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='29 (31-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -339,7 +339,7 @@ async function getJSON(url,onp){const r=await fetch(url);if(!r.ok)throw new Erro
 async function boot(){
   $('#loadMsg').textContent=t('load');
   try{
-    SUR=await getJSON('surahs.json?28');
+    SUR=await getJSON('surahs.json?29');
     RG=await getJSON('rg.json',g=>$('#loadBar').style.width=Math.min(25,g/14000)+'%');
     AY=await getJSON('ayat.json',g=>$('#loadBar').style.width=Math.min(100,25+g/20300)+'%');
   }catch(e){$('#loadMsg').textContent='⚠ '+e.message;return}
@@ -348,7 +348,7 @@ async function boot(){
   $('#load').remove();
   goPage(S.last?.p||1,false);
   if(S.hint<2){setTimeout(()=>toast(t('hintLong'),5000),600);S.hint++;save()}
-  route();
+  route();setTimeout(rcVoor,900);
 }
 
 /* ---------- language & view ---------- */
@@ -700,7 +700,7 @@ async function bindRecRows(root){for(const el of root.querySelectorAll('.rec')){
   el.querySelector('[data-rdel]').onclick=()=>{const c=el.querySelector('[data-conf]');c.innerHTML=`<div class="confirm"><b style="flex:1">${t('sure')}</b><button class="btn warn">${t('yes')}</button><button class="btn ghost">${t('no')}</button></div>`;const[y,n]=c.querySelectorAll('button');y.onclick=async()=>{await del('rec',id);el.remove()};n.onclick=()=>c.innerHTML=''}}}
 
 /* ---------- reciteren: microfoon -> worker (klanken) -> volger -> aya oplichten en omslaan ---------- */
-let rc=null,rcOor=null,rcKlaar=false,rcTekst=null,rcWaar=-1;
+let rcLaadt=false,rc=null,rcOor=null,rcKlaar=false,rcTekst=null,rcWaar=-1;
 const rcZeg=(m)=>{if($('#rcT').textContent!==m)$('#rcT').textContent=m};
 const rcNaam=i=>`${sName(AY[i][0])} ${num(AY[i][0])}:${num(AY[i][1])}`;
 function rcWoorden(i,w){const box=$('#rcW');if(rcWaar!==i){rcWaar=i;box.replaceChildren(...(i<0?[]:Reciteer.woorden(AY[i][6]).flatMap(x=>{const s=document.createElement('span');s.textContent=x.replace(/[\u06de\u06e9]/g,'');return[s,' ']})))}
@@ -781,24 +781,32 @@ function rcKlanken(d){if(!rc)return;if(rc.ov)return ovStap(d);rc.ms=rc.ms?rc.ms*
 function rcWerker(){if(rcOor)return;rcOor=new Worker('reciteer-oor.js'+(STROOM?'?'+parseInt(VERSIE):''));
   rcOor.onmessage=e=>{const d=e.data;if(d.soort==='laden'){if(rc)rcZeg(t('rcLoad',{n:num(Math.round(d.deel*100))}))}
     else if(d.soort==='klaar'){rcKlaar=true;if(rc?.g)gdZeg(gdA);else if(rc)rcZeg(rcI>=0?rcNaam(rcI):'')}
+    else if(d.soort==='leeg'){rcLaadt=false;if(rc)rcLaad()}
     else if(d.soort==='klanken')rcKlanken(d);else if(d.soort==='fout')rcFout(d.e)};
   rcOor.onerror=e=>rcFout(e.message||'worker')}
-function rcFout(e){rcOor?.terminate();rcOor=null;rcKlaar=false;rcStop();toast(t('rcErr',{e}),7000)}
+function rcLaad(vast){rcWerker();if(rcLaadt)return;rcLaadt=true;rcOor.postMessage({soort:'laad',vast})}
+const rcTekstKlaar=T=>{T.soera=[1];AY.forEach((r,i)=>i&&r[1]===1&&T.soera.push(i));return T};
+/* wie al eerder reciteerde: tekst en spraakmodel alvast klaarzetten, zodat hij vanaf het eerste woord meeluistert */
+async function rcVoor(){if(!S.rcK||rc)return;rcLaad(true);if(rcTekst)return;const T={E:[],A:[],W:[],S:[]};
+  for(let i=0;i<AY.length;i+=150){await new Promise(r=>setTimeout(r,15));if(rcTekst)return;const d=Reciteer.bouw(AY.slice(i,i+150).map(r=>r[6])),n=T.E.length;
+    for(let k=0;k<d.E.length;k++){T.E.push(d.E[k]);T.A.push(d.A[k]+i);T.W.push(d.W[k])}for(let k=0;k<d.S.length-1;k++)T.S.push(d.S[k]+n)}
+  T.S.push(T.E.length);rcTekst=rcTekstKlaar(T)}
+function rcFout(e){const stil=!rc;rcOor?.terminate();rcOor=null;rcKlaar=rcLaadt=false;if(stil)return;rcStop();toast(t('rcErr',{e}),7000)}
 async function rcStart(i=-1,g=null,ov=false){
   if(rc){if(ov){ovAan(i);return}if(i>=0)(rc.g?gdVanaf:rcVanaf)(i);return}
   stopPlay();const mij=rc={om:0,luid:Date.now(),g};document.body.classList.toggle('rcg',!!g);toggleUI(false);document.body.classList.add('rc');$('#recite').classList.add('on');$('#rcS').textContent=t('rcStop');ovKnop();rcWoorden(-1,-1);rcZeg('');
   try{
-    mij.ctx=new AudioContext({sampleRate:16000});mij.ctx.resume();
+    mij.ctx=new AudioContext({sampleRate:16000});mij.ctx.resume();rcLaad();const mod=mij.ctx.audioWorklet?.addModule('reciteer-mic.js');mod?.catch(()=>{});
     if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error(),{name:'NotAllowedError'});
     mij.str=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
     if(rc!==mij){rcRuim(mij);return}
-    await mij.ctx.audioWorklet.addModule('reciteer-mic.js');
+    await mod;
     if(rc!==mij){rcRuim(mij);return}
-    if(!g&&!rcTekst){rcTekst=Reciteer.bouw(AY.map(r=>r[6]));rcTekst.soera=[1];AY.forEach((r,i)=>i&&r[1]===1&&rcTekst.soera.push(i))}mij.v=new Reciteer.Volger(g?g.tekst??=Reciteer.gedicht(g.d.v):rcTekst);mij.tempo=new Reciteer.Tempo(mij.v);
-    if(!rcOor){rcWerker();rcOor.postMessage({soort:'laad'})}
-    if(ov||mij.wil)ovAan(i);else g?i>=0?gdVanaf(i):gdZoek():i>=0?rcVanaf(i):rcZoek(cur);
+    /* eerst de microfoon aan, dan pas de rest klaarzetten: het begin gaat anders verloren */
     const n=new AudioWorkletNode(mij.ctx,'mic');n.port.onmessage=e=>{if(rc!==mij)return;let s=0;for(const x of e.data)s+=x*x;const lu=Math.sqrt(s/e.data.length);if(lu>.004)mij.luid=Date.now();$('#rcL').style.width=Math.min(100,lu*500)+'%';rcOor?.postMessage({soort:'geluid',x:e.data},[e.data.buffer])};
     mij.ctx.createMediaStreamSource(mij.str).connect(n);n.connect(mij.ctx.destination);
+    if(!g&&!rcTekst)rcTekst=rcTekstKlaar(Reciteer.bouw(AY.map(r=>r[6])));mij.v=new Reciteer.Volger(g?g.tekst??=Reciteer.gedicht(g.d.v):rcTekst);mij.tempo=new Reciteer.Tempo(mij.v);
+    if(ov||mij.wil)ovAan(i);else g?i>=0?gdVanaf(i):gdZoek():i>=0?rcVanaf(i):rcZoek(cur);
     try{mij.slaap=await navigator.wakeLock?.request('screen')}catch(e){}if(rc!==mij)rcRuim(mij);
   }catch(e){if(rc===mij)rcStop();else rcRuim(mij);toast(e.name==='NotAllowedError'||e.name==='SecurityError'?t('rcNo'):e.name==='NotFoundError'?t('rcNoMic'):t('rcErr',{e:e.message||e.name}),9000)}}
 function rcRuim(x){x.str?.getTracks().forEach(k=>k.stop());x.ctx?.close().catch(()=>{});x.slaap?.release?.().catch(()=>{})}

@@ -79,6 +79,8 @@ function ruil(a,b){if(a===b)return 1;const k=a+b;let r=memo.get(k);
 const weg=c=>KLINKER.has(c)?-.3:-.7;
 
 const vijf=(H,i)=>{let h=0;for(let k=0;k<5;k++)h=(Math.imul(h,43)+H[i+k].charCodeAt(0)*7919)|0;return(h^h>>>14)&262143};
+/* zoeken in de hele Koran: hoe goed het moet kloppen bij weinig (E1) tot veel (E4) klanken, en hoeveel beter dan de nummer twee (M) */
+const Z={KORT:10,TOP:24,NAKOP:3,SOERA:1.5,AYA:.8,E1:.9,E2:.82,E3:.68,E4:.6,M1:2.6,M2:2.5};
 class Volger{
   constructor(tekst){Object.assign(this,tekst);
     if(!this.kop){const E=this.E,n=E.length;tekst.kop=new Int32Array(1<<18).fill(-1);tekst.volg=new Int32Array(n);
@@ -116,15 +118,22 @@ class Volger{
     if(this.van===0&&!this.vast){let q=0;const s=this.INTRO[0];for(let e=s.length-3;e<=H.length;e++)if(this.score(H.slice(Math.max(0,e-s.length),e),s)>=.75)q=e;
       if(q&&H.length-q>=9){const j=this.pagina(H.slice(q));if(j!==null)return j}}   // Al-Fatiha: daar is de basmala zelf een aya
     if(!k&&this.score(H,this.HEEL)>=.6)return null;
-    if(k){H=H.slice(k);if(H.length<9)return null;if(!this.vast){const j=this.pagina(H);if(j!==null)return j}
-      const r=[];if(H.length>=15)for(const b of this.B){const j=this.los(H,b-2,b+H.length+8);if(j)r.push(j)}const j=this.kies(r,.72,1.5);if(j!==null)return j}
-    if(H.length<20)return null;
-    const stem=new Map();for(let i=0;i+5<=H.length;i++)for(let p=this.kop[vijf(H,i)];p>=0;p=this.volg[p]){const v=(p-i)>>4;stem.set(v,(stem.get(v)||0)+1)}
-    const top=[...stem].map(([v,n])=>[v,n+(stem.get(v+1)||0)]).sort((a,b)=>b[1]-a[1]).slice(0,12),r=[];
-    for(const[v]of top){const j=this.los(H,v*16-12,v*16+H.length+40);if(j)r.push(j)}
-    return this.kies(r,.72,2.5)}
+    if(k){H=H.slice(k);if(H.length<Z.KORT)return null;if(!this.vast){const j=this.pagina(H);if(j!==null)return j}}
+    /* eerst alles wat gehoord is, dan alleen het laatste stuk: een rommelig begin mag het zoeken niet ophouden */
+    for(const n of[40,26,18]){if(n<40&&H.length<n+4)continue;const j=this.zoek(n<40?H.slice(-n):H,k>0,n===40&&!this.vast&&H.length+k<38);if(j!==null)return j}
+    return null}
+  /* plekken die op klanken lijken, met een streepje voor voor het begin van een soera of aya: daar begint men meestal */
+  zoek(H,kop,vers){const L=H.length,S=this.S,A=this.A;if(L<Z.KORT)return null;
+    const stem=new Map();for(let i=0;i+5<=L;i++)for(let p=this.kop[vijf(H,i)];p>=0;p=this.volg[p]){const v=(p-i)>>4;stem.set(v,(stem.get(v)||0)+1)}
+    const r=[],gehad=new Set();
+    if(kop||vers)for(const b of this.B){const j=this.los(H,b-2,b+L+8);if(j&&j[1]>.4)r.push([j[0],j[1]*L+(kop?Z.NAKOP:Z.SOERA),j[1]])}
+    const top=[...stem].map(([v,n])=>[v,n+(stem.get(v+1)||0)]).sort((a,b)=>b[1]-a[1]).slice(0,Z.TOP);
+    for(const[v]of top){if(gehad.has(v-1)||gehad.has(v+1))continue;gehad.add(v);const j=this.los(H,v*16-12,v*16+L+40);if(!j)continue;
+      let extra=0;if(vers){const b=j[0]-L,a=A[Math.max(0,Math.min(b+5,this.E.length-1))];if(Math.abs(S[a]-b)<=5)extra=Z.AYA}r.push([j[0],j[1]*L+extra,j[1]])}
+    r.sort((a,b)=>b[1]-a[1]);const a=r[0];if(!a)return null;
+    const eis=L<14?Z.E1:L<20?Z.E2:L<30?Z.E3:Z.E4;if(a[2]<eis)return null;
+    const marge=L<20?Z.M1:Z.M2;return r.some(b=>Math.abs(b[0]-a[0])>12&&b[1]>a[1]-marge)?null:a[0]}
   los(H,lo,hi){const p=this.vast;this.vast=false;const j=this.beste(H,lo,hi,-9);this.vast=p;return j===null?null:[j,this.sc]}
-  kies(r,eis,marge){r.sort((a,b)=>b[1]-a[1]);const a=r[0];if(!a||a[1]<eis)return null;return r.some(b=>Math.abs(b[0]-a[0])>12&&b[1]>a[1]-marge/this.len)?null:a[0]}
   beste(H,lo,hi,eis,duidelijk){
     lo=Math.max(0,lo);hi=Math.min(this.E.length,hi);const n=hi-lo,E=this.E;let D=new Float32Array(n+1),N=new Float32Array(n+1);
     for(const h of H){const g=weg(h);N[0]=D[0]+g;
@@ -152,5 +161,5 @@ class Tempo{
     if(this.a===v.aya&&w<this.w&&this.w-v.woord<=1&&nu-this.t<1500)return this.w;
     if(this.a!==v.aya||w!==this.w)this.t=nu;this.a=v.aya;return this.w=w}
 }
-globalThis.Reciteer={Tempo,woorden,ayaKlanken,kort,kern,bouw,Volger};
+globalThis.Reciteer={Z,Tempo,woorden,ayaKlanken,kort,kern,bouw,Volger};
 }

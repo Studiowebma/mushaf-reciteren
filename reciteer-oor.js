@@ -1,6 +1,6 @@
 /* Worker: laadt het spraakmodel (HisnLabs/tajweed-v2, Apache-2.0) en zet geluid om in Arabische klanken. Alles blijft op dit apparaat. */
 importScripts('ort/ort.wasm.min.js');
-const SR=16000,N=400,HOP=160,MEL=80,VENSTER=600,GEWOON=220,RAND=10,VERSIE='1';   // in stukjes van 10 ms: bewaard, per keer beluisterd, stilte eromheen
+const SR=16000,N=400,HOP=160,MEL=80,VENSTER=600,GEWOON=230,RAND=10,VERSIE='1';   // in stukjes van 10 ms: bewaard, per keer beluisterd, stilte eromheen
 const KLANK='ءبتثجحخدذرزسشصضطظعغفقكلمنهوياۦۥَُِ۪ـٲڇں۾ؙۜ';
 /* log-mel zoals Whisper */
 const BINS=N/2+1,cos=new Float32Array(N),sin=new Float32Array(N),win=new Float32Array(N);
@@ -17,8 +17,8 @@ function wis(){rest=new Float32Array(N/2);frames=[];tel=0;nieuw=0;lijst=[];beurt
 function geluid(x){const a=new Float32Array(rest.length+x.length);a.set(rest);a.set(x,rest.length);let o=0;
   for(;o+N<=a.length;o+=HOP){frames.push(frame(a,o));nieuw++;tel++}rest=a.slice(o);
   if(frames.length>VENSTER)frames.splice(0,frames.length-VENSTER)}
-/* Traag apparaat: per keer een korter stuk beluisteren (doel: 0,6 s rekenen) en de stukken aan elkaar rijgen. */
-async function hoor(){const wens=Math.max(150,kost?Math.min(GEWOON,500/kost-2*RAND):GEWOON,nieuw+80);nieuw=0;
+/* Altijd ruim 2 s tegelijk beluisteren: kortere stukjes zijn sneller klaar, maar dan worden veel meer woorden verkeerd verstaan. */
+async function hoor(){const wens=Math.max(GEWOON,nieuw+80);nieuw=0;
   const F=Math.min(frames.length,VENSTER,Math.round(wens))&~1,T=F+2*RAND,van=tel-F,b=beurt,mel=new Float32Array(MEL*T).fill(-10);let max=-10;
   const fr=frames.slice(-F);for(let t=0;t<F;t++)for(let m=0;m<MEL;m++){const v=fr[t][m];mel[m*T+RAND+t]=v;if(v>max)max=v}
   for(let i=0;i<mel.length;i++)mel[i]=(Math.max(mel[i],max-8)+4)/4;
@@ -41,11 +41,14 @@ async function haal(url,meld){const db=await opslag(),sleutel=VERSIE+':'+url;
   for(;;){const{done,value}=await rd.read();if(done)break;st.push(value);n+=value.length;meld(n)}
   const b=await new Blob(st).arrayBuffer();if(db)try{db.transaction('f','readwrite').objectStore('f').put(b,sleutel)}catch{}
   return b}
-async function laad(){const stand=[0,0],TOT=23173931+14848852,meld=i=>n=>{stand[i]=n;postMessage({soort:'laden',deel:Math.min(1,(stand[0]+stand[1])/TOT)})};
+const inOpslag=async()=>{const db=await opslag();if(!db)return false;for(const u of['ort/model.onnx','ort/ort-wasm-simd-threaded.wasm'])if(!await new Promise(ok=>{const q=db.transaction('f').objectStore('f').count(VERSIE+':'+u);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(0)}))return false;return true};
+/* vast: alvast klaarzetten, maar alleen als het model al op dit apparaat staat (niet ongevraagd downloaden) */
+async function laad(vast){if(vast&&!await inOpslag()){postMessage({soort:'leeg'});return}
+  const stand=[0,0],TOT=23173931+14848852,meld=i=>n=>{stand[i]=n;postMessage({soort:'laden',deel:Math.min(1,(stand[0]+stand[1])/TOT)})};
   const[model,wasm]=await Promise.all([haal('ort/model.onnx',meld(0)),haal('ort/ort-wasm-simd-threaded.wasm',meld(1))]);
   ort.env.wasm.numThreads=1;ort.env.wasm.wasmBinary=wasm;ort.env.wasm.wasmPaths={mjs:new URL('ort/ort-wasm.js',self.location.href).href};
   sess=await ort.InferenceSession.create(new Uint8Array(model),{executionProviders:['wasm']});
   /* één keer proefdraaien: zo is de snelheid van dit apparaat bekend voordat het reciteren begint */
   const T=170,v=()=>sess.run({mel:new ort.Tensor('float32',new Float32Array(MEL*T),[1,MEL,T]),riwaya:new ort.Tensor('int64',BigInt64Array.from([0n]),[1])});
   await v();const t0=performance.now();await v();kost=(performance.now()-t0)/T;postMessage({soort:'klaar'})}
-onmessage=e=>{const d=e.data;if(d.soort==='geluid'){if(sess){geluid(d.x);pomp()}}else if(d.soort==='wis')wis();else if(d.soort==='laad')laad().catch(e=>postMessage({soort:'fout',e:String(e&&e.message||e)}))};
+onmessage=e=>{const d=e.data;if(d.soort==='geluid'){geluid(d.x);pomp()}else if(d.soort==='wis')wis();else if(d.soort==='laad')laad(d.vast).catch(e=>postMessage({soort:'fout',e:String(e&&e.message||e)}))};
