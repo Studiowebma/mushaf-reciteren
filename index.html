@@ -68,7 +68,7 @@ body.ui .pnum{opacity:1}
 .top{top:0;padding:calc(var(--st) + 4px) 8px 6px;display:flex;align-items:center;gap:4px;transform:translateY(-110%);box-shadow:0 6px 20px -10px #0009}
 .bot{bottom:0;padding:6px 8px calc(var(--sb) + 4px);transform:translateY(110%);box-shadow:0 -6px 20px -10px #0009}
 body.ui .top,body.ui .bot{transform:none}
-.top .ttl{flex:1;line-height:1.2;padding:0 6px;overflow:hidden}
+.top .ttl{flex:1;line-height:1.2;padding:4px 10px;overflow:hidden}
 .top .ttl b{display:block;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .ttl small{font-size:13px;opacity:.82;white-space:nowrap}
 .top .ar{font-family:"Amiri Quran",serif;font-size:22px;padding:0 6px;white-space:nowrap}
@@ -84,7 +84,6 @@ body.ui .top,body.ui .bot{transform:none}
 .nav button:hover{color:var(--gold)}
 </style>
 <header class="top" id="top">
-  <button class="ib" id="tIndex" aria-label="Index"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <div class="ttl"><b id="tName">—</b><small id="tSub"></small></div>
   <span class="ar" id="tAr"></span>
   <button class="ib" id="bPage" aria-label="Bladwijzer pagina"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
@@ -96,10 +95,9 @@ body.ui .top,body.ui .bot{transform:none}
   <nav class="nav">
     <button data-v="index"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-t="tIndex">Index</span></button>
     <button data-v="gedichten"><svg class="i" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg><span data-t="tGed">Gedichten</span></button>
-    <button data-v="marks"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="tMarks">Bladwijzers</span></button>
-    <button data-v="prog"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="tProg">Voortgang</span></button>
+    <button id="bLu"><svg class="i" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3.5v6H6a2 2 0 0 1-2-2zM20 14h-3.5v6H18a2 2 0 0 0 2-2z"/></svg><span data-t="tLu">Luisteren</span></button>
     <button id="bRc"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="tRc">Reciteren</span></button>
-    <button data-v="audio"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg><span data-t="tAudio">Audio</span></button>
+    <button data-v="prog"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="tProg">Voortgang</span></button>
   </nav>
 </footer>
 
@@ -193,12 +191,25 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:1
 .player{position:fixed;left:12px;right:12px;bottom:calc(var(--sb) + 12px);z-index:25;max-width:560px;margin:0 auto;background:var(--bind);color:#f6efdc;border-radius:16px;padding:4px 6px 4px 14px;display:none;align-items:center;gap:4px;box-shadow:0 10px 30px -10px #000a;transition:bottom .22s}
 body.ui .player{bottom:calc(var(--sb) + 118px)}
 .player small{display:block;font-size:12px;opacity:.8;overflow:hidden;text-overflow:ellipsis}.player.on{display:flex}.player span{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts.lijst{grid-template-columns:minmax(0,1fr);gap:0}.acts.lijst button{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:52px;gap:14px;font-size:16px;padding:6px 4px}.acts.lijst button.on{color:var(--gold);background:none}.acts.lijst .sub{padding-inline-start:42px}
+.sheet h3.mid{text-align:center;margin:0 0 4px}
+.lr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:5px 2px;border-bottom:1px solid var(--line);text-align:start;background:none;border-radius:0;font-size:15px}
+.lr>.i{flex:none;color:var(--mut);width:22px}.lr>span:not(.ka){flex:1 1 auto;min-width:0;line-height:1.3}.lr small{display:block;color:var(--mut);font-size:13px}
+.lr select{flex:0 1 auto;max-width:210px;min-width:0}.ka{display:flex;gap:6px;flex:0 1 auto;min-width:0}.ka select:first-child{width:146px}.ka select:last-child{width:70px;flex:none}
+.lr[hidden],#rA[hidden],#lN[hidden]{display:none}
+.eind{margin:8px 0 2px;justify-content:flex-end}.eind button{padding:0 10px;font-size:13px}
+.btn.groot{width:100%;min-height:52px;font-size:17px;margin-top:16px}
+.twee2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.twee2 button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:76px;display:grid;place-items:center;align-content:center;gap:6px;font-weight:500}.twee2 button.on{border:2px solid #1f9d6a;background:#1f9d6a1f}
+.seg.vier button{font-size:14px;padding:0 6px;flex:1 1 auto}label.btn.bestand{min-height:46px;border-radius:12px;cursor:pointer}
+body:not(.plg) .player{flex-wrap:wrap;justify-content:space-between;padding:10px 12px 4px}body:not(.plg) .player span{flex:1 0 100%;padding:0 4px}.player span b{float:inline-end;font-weight:400;font-size:13px;margin-inline-start:10px}
+body.plg #plAan,body.plw:not(.plg) .player{display:none}
 .toast{position:fixed;left:50%;top:calc(var(--st) + 70px);transform:translateX(-50%);background:#1b1a16;color:#fff;padding:10px 16px;border-radius:12px;z-index:70;font-size:14px;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
 .toast.on{opacity:1}
 </style>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
 <div class="player" id="player"><span id="plTxt"></span>
+  <button class="ib" id="plAan" aria-label="Aanpassen"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   <button class="ib" id="plPrev" aria-label="Vorige aya"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   <button class="ib" id="plPause" aria-label="Pauze"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   <button class="ib" id="plNext" aria-label="Volgende aya"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -225,14 +236,14 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="recIn" accept="audio/*" capture="user" hidden>
 
-<script src="reciteer.js?24"></script>
-<script src="gedicht.js?24"></script>
-<script src="overhoor.js?24"></script>
-<script src="woordplek.js?24"></script>
-<script src="inkt.js?24"></script>
+<script src="reciteer.js?25"></script>
+<script src="gedicht.js?25"></script>
+<script src="overhoor.js?25"></script>
+<script src="woordplek.js?25"></script>
+<script src="inkt.js?25"></script>
 <script>
 {
-const VERSIE='24 (30-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='25 (31-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -246,51 +257,60 @@ mic:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0
 copy:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
 del:'<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
 go:'<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+kop:'<svg class="i" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3.5v6H6a2 2 0 0 1-2-2zM20 14h-3.5v6H18a2 2 0 0 0 2-2z"/></svg>',
+van:'<svg class="i" viewBox="0 0 24 24"><path d="M5 5v14M20 12H9M13 8l-4 4 4 4"/></svg>',
+tot:'<svg class="i" viewBox="0 0 24 24"><path d="M19 5v14M4 12h11M11 8l4 4-4 4"/></svg>',
+stuk:'<svg class="i" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 12V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 12v3a3 3 0 0 1-3 3H4"/></svg>',
+een:'<svg class="i" viewBox="0 0 24 24"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1-1 5"/></svg>',
+wie:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+oogo:'<svg class="i" viewBox="0 0 24 24"><path d="M2 12c1.5-3 5-7 10-7s8.5 4 10 7c-1.5 3-5 7-10 7S3.5 15 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+rec:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>',
+lijst:'<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
 page:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="m9 14 2 2 4-5"/></svg>'};
 
 /* ---------- translations ---------- */
 const T={
-nl:{tGed:'Gedichten',pakH:'Reservekopie',pakU:'Bewaar alle bladzijden van de mushaf als één bestand (ongeveer 90 MB). Doe dit op je computer.',pakK:'Bladzijden klaarzetten',pakB:'Bezig: {n}%',pakS:'Opslaan op dit apparaat',pakF:'Dat lukte niet. Probeer het opnieuw.',pakG:'Opgeslagen bij je downloads',g_fa:'Erfrecht',reciteur:'Reciteur',eigen:'Eigen bestanden',speelBlz:'Speel deze bladzijde',luister:'Luister',luisterV:'Luister naar dit deel',voordrager:'Voordrager',herhaalt:'herhaalt elk vers',onbek:'Naam onbekend',gStroom:'Kies een reciteur. Het geluid komt rechtstreeks van everyayah.com; daar is internet voor nodig.',gDicht:'Hier wordt geluid van andere sites geblokkeerd. Reciteurs en voordrachten rechtstreeks beluisteren kan alleen als deze app een eigen webadres heeft. Eigen mp3-bestanden werken hier wel.',gFout:'Het geluid kon niet laden. Heb je internet?',gVerzen:'verzen',gDeel:'eerste {n} van {m} verzen',gGa:'Vers',gVan:'van',gHint:'Kies een gedicht en tik op Reciteren: de app luistert mee en laat zien bij welk woord je bent. Tik op een vers om daar te beginnen.',g_tj:'Tajwied',g_qi:"Qira'aat",g_ha:'Hadithwetenschap',g_aq:'Geloofsleer',g_na:'Arabische grammatica',g_ma:'Logica',g_si:'Leven van de Profeet ﷺ',versie:'versie',tRc:'Reciteren',rcFrom:'Reciteren vanaf hier',ov:'Overhoren',ovT:'Toon woord',ovV:'Overhoren vanaf hier',rcStop:'Stop',rcLoad:'Spraakmodel laden: {n}% (eenmalig 38 MB)',rcNo:'De microfoon is hier niet beschikbaar. Heb je net toestemming gegeven, tik dan nog een keer op Reciteren. Lukt het niet, open deze pagina dan in Chrome of Safari in plaats van de Claude-app.',rcNoMic:'Geen microfoon gevonden.',rcErr:'Reciteren kon niet starten: {e}',load:'Koran wordt geladen…',tIndex:'Index',tMarks:'Bladwijzers',tProg:'Voortgang',tAudio:'Audio',tSet:'Instellingen',close:'Sluiten',
+nl:{tLu:'Luisteren',luVan:'Luisteren vanaf hier',vanA:'Van aya',totA:'T/m aya',eB:'Einde bladzijde',eS:'Einde soera',eJ:'Einde juz',hStuk:'Herhaal dit stuk',hAya:'Herhaal elke aya',niet:'Niet',eind:'∞ tot je stopt',speel:'Afspelen',pasT:'Toepassen',ronde:'Ronde {n}',rondeV:'Ronde {n} van {m}',tm:'t/m',aanp:'Aanpassen',soeraB:'Dit is een bestand van een hele soera. Een stuk herhalen kan alleen met losse aya-bestanden.',mee:'Meelezen',begin:'Begin',beginH:'Waar ik begin',beginA:'Bij een aya',start1:'Start',recBij:'Hoort bij {a}',soeraL:'Soera',ayaL:'Aya',tGed:'Gedichten',pakH:'Reservekopie',pakU:'Bewaar alle bladzijden van de mushaf als één bestand (ongeveer 90 MB). Doe dit op je computer.',pakK:'Bladzijden klaarzetten',pakB:'Bezig: {n}%',pakS:'Opslaan op dit apparaat',pakF:'Dat lukte niet. Probeer het opnieuw.',pakG:'Opgeslagen bij je downloads',g_fa:'Erfrecht',reciteur:'Reciteur',eigen:'Eigen bestanden',speelBlz:'Speel deze bladzijde',luister:'Luister',luisterV:'Luister naar dit deel',voordrager:'Voordrager',herhaalt:'herhaalt elk vers',onbek:'Naam onbekend',gStroom:'Kies een reciteur. Het geluid komt rechtstreeks van everyayah.com; daar is internet voor nodig.',gDicht:'Hier wordt geluid van andere sites geblokkeerd. Reciteurs en voordrachten rechtstreeks beluisteren kan alleen als deze app een eigen webadres heeft. Eigen mp3-bestanden werken hier wel.',gFout:'Het geluid kon niet laden. Heb je internet?',gVerzen:'verzen',gDeel:'eerste {n} van {m} verzen',gGa:'Vers',gVan:'van',gHint:'Kies een gedicht en tik op Reciteren: de app luistert mee en laat zien bij welk woord je bent. Tik op een vers om daar te beginnen.',g_tj:'Tajwied',g_qi:"Qira'aat",g_ha:'Hadithwetenschap',g_aq:'Geloofsleer',g_na:'Arabische grammatica',g_ma:'Logica',g_si:'Leven van de Profeet ﷺ',versie:'versie',tRc:'Reciteren',rcFrom:'Reciteren vanaf hier',ov:'Overhoren',ovT:'Toon woord',ovV:'Overhoren vanaf hier',rcStop:'Stop',rcLoad:'Spraakmodel laden: {n}% (eenmalig 38 MB)',rcNo:'De microfoon is hier niet beschikbaar. Heb je net toestemming gegeven, tik dan nog een keer op Reciteren. Lukt het niet, open deze pagina dan in Chrome of Safari in plaats van de Claude-app.',rcNoMic:'Geen microfoon gevonden.',rcErr:'Reciteren kon niet starten: {e}',load:'Koran wordt geladen…',tIndex:'Index',tMarks:'Bladwijzers',tProg:'Voortgang',tAudio:'Audio',tSet:'Instellingen',close:'Sluiten',
 surahs:"Soera's",juzs:'Juz',hizbs:'Hizb',searchPh:'Soera, paginanummer of Arabische woorden',filterPh:'Filter soera',ayahs:"Aya's",pages:"Pagina's",all:'Alle',
 perJuz:'Per juz',read:'Gelezen',memo:'Gememoriseerd',hifzSurah:'Memorisatie per soera',qari:'Qari',
 qariHint:'Voeg mp3-bestanden van een qari toe, per aya genoemd als 001001.mp3 (soera + aya, zoals op everyayah.com) of per soera als 001.mp3. Ze blijven op dit apparaat en spelen daarna offline. Tijdens het afspelen licht de aya op en slaat de mushaf zelf de pagina om.',
-addFiles:'Bestanden toevoegen',removeAll:'Alles verwijderen',myRec:'Mijn recitaties',recHint:'Houd in de mushaf een aya ingedrukt en kies ‘Opname maken’. Je telefoon opent de recorder; de opname wordt aan die aya gekoppeld.',
+addFiles:'Bestanden toevoegen',removeAll:'Alles verwijderen',myRec:'Mijn recitaties',recHint:'Tik op Reciteren en kies ‘Opname maken’. Je telefoon opent de recorder; de opname wordt aan die aya gekoppeld.',
 repeat:'Elke aya herhalen',repHint:'Handig bij memoriseren.',times:'×',
 page:'Pagina',juz:'Juz',hizb:'Hizb',ayahsN:"aya's",mecca:'Mekkaans',medina:'Medinaans',bmAyah:'Bladwijzer',memorized:'Gememoriseerd',playFrom:'Afspelen vanaf hier',record:'Opname maken',copy:'Tekst kopiëren',copied:'Gekopieerd',notePh:'Eigen notitie',color:'Kleur',recs:'Opnames bij deze aya',
 noBmA:'Nog geen aya-bladwijzers. Houd in de mushaf een aya ingedrukt om er een te maken.',noBmP:'Nog geen pagina-bladwijzers. Tik op de pagina en gebruik het bladwijzer-icoon bovenaan.',
 open:'Openen',remove:'Verwijderen',sure:'Zeker weten?',yes:'Ja',no:'Annuleren',cont:'Verder lezen',start:'Begin met lezen',pagesRead:"pagina's gelezen",ayahsMemo:"aya's gememoriseerd",khatms:'khatms voltooid',
 newKhatm:'Khatm voltooid, opnieuw beginnen',khatmHint:'Zet alle gelezen pagina’s terug op nul en telt één khatm.',allMemo:'Alles gememoriseerd',clear:'Wissen',pageMemo:'Hele pagina gememoriseerd',
-noAudio:'Geen qari-audio voor deze aya. Voeg bestanden toe onder Audio.',filesAdded:'{n} bestanden toegevoegd',qariStat:'{a} aya-bestanden en {s} soera-bestanden op dit apparaat.',qariNone:'Nog geen qari-audio toegevoegd.',noRec:'Nog geen opnames.',recSaved:'Opname opgeslagen',
+noAudio:'Geen qari-audio voor deze aya. Voeg bestanden toe onder Instellingen.',filesAdded:'{n} bestanden toegevoegd',qariStat:'{a} aya-bestanden en {s} soera-bestanden op dit apparaat.',qariNone:'Nog geen qari-audio toegevoegd.',noRec:'Nog geen opnames.',recSaved:'Opname opgeslagen',
 lang:'Taal',display:'Weergave',fill:'Vult scherm',fit:'Passend',fillHint:'‘Vult scherm’ rekt de pagina tot de volledige hoogte. ‘Passend’ houdt de verhoudingen van de druk precies aan.',night:'Nachtmodus',showBm:'Bladwijzers kleuren op de pagina',autoRead:'Pagina automatisch als gelezen tellen na 20 seconden lezen',on:'Aan',off:'Uit',
 sync:'Opslag',syncOn:'Bladwijzers en voortgang worden bewaard in je account en zijn op elk apparaat gelijk.',syncOff:'Bladwijzers en voortgang worden op dit apparaat bewaard.',audioLocal:'Opnames en qari-audio staan alleen op dit apparaat.',
 noRes:'Geen resultaten',textRes:'In de tekst',goPage:'Naar pagina {p}',bmAdded:'Bladwijzer toegevoegd',bmRemoved:'Bladwijzer verwijderd',pageRead:'Pagina gelezen',playing:'Speelt af',notFile:'Geen herkende bestandsnamen',
 hintLong:'Tik om de knoppen te tonen. Houd een aya ingedrukt voor bladwijzer, memoriseren en audio.',pageBm:'Pagina-bladwijzer',pagesMemo:"pagina's volledig gememoriseerd",juzMemo:'Memorisatie per juz',ofPage:'van pagina'},
-en:{tGed:'Poems',pakH:'Backup',pakU:'Save all pages of the mushaf as one file (about 90 MB). Do this on your computer.',pakK:'Prepare the pages',pakB:'Working: {n}%',pakS:'Save to this device',pakF:'That did not work. Please try again.',pakG:'Saved to your downloads',g_fa:'Inheritance',reciteur:'Reciter',eigen:'Own files',speelBlz:'Play this page',luister:'Listen',luisterV:'Listen to this part',voordrager:'Reciter',herhaalt:'repeats each verse',onbek:'Name unknown',gStroom:'Choose a reciter. The sound comes straight from everyayah.com, so you need internet.',gDicht:'Sound from other sites is blocked here. Listening to reciters directly only works when this app has its own web address. Your own mp3 files do work here.',gFout:'The sound could not load. Are you online?',gVerzen:'verses',gDeel:'first {n} of {m} verses',gGa:'Verse',gVan:'by',gHint:'Choose a poem and tap Recite: the app listens and shows which word you are at. Tap a verse to start there.',g_tj:'Tajwid',g_qi:"Qira’at",g_ha:'Hadith sciences',g_aq:'Creed',g_na:'Arabic grammar',g_ma:'Logic',g_si:'Life of the Prophet ﷺ',versie:'version',tRc:'Recite',rcFrom:'Recite from here',ov:'Test me',ovT:'Show word',ovV:'Test me from here',rcStop:'Stop',rcLoad:'Loading speech model: {n}% (38 MB, once)',rcNo:'The microphone is not available here. If you just allowed it, tap Recite again. If that fails, open this page in Chrome or Safari instead of the Claude app.',rcNoMic:'No microphone found.',rcErr:'Could not start: {e}',load:'Loading the Quran…',tIndex:'Index',tMarks:'Bookmarks',tProg:'Progress',tAudio:'Audio',tSet:'Settings',close:'Close',
+en:{tLu:'Listen',luVan:'Listen from here',vanA:'From ayah',totA:'To ayah',eB:'End of page',eS:'End of surah',eJ:'End of juz',hStuk:'Repeat this part',hAya:'Repeat each ayah',niet:'No',eind:'∞ until you stop',speel:'Play',pasT:'Apply',ronde:'Round {n}',rondeV:'Round {n} of {m}',tm:'to',aanp:'Adjust',soeraB:'This is a whole-surah file. Repeating a part only works with separate ayah files.',mee:'Follow along',begin:'Start',beginH:'Where I begin',beginA:'At an ayah',start1:'Start',recBij:'Belongs to {a}',soeraL:'Surah',ayaL:'Ayah',tGed:'Poems',pakH:'Backup',pakU:'Save all pages of the mushaf as one file (about 90 MB). Do this on your computer.',pakK:'Prepare the pages',pakB:'Working: {n}%',pakS:'Save to this device',pakF:'That did not work. Please try again.',pakG:'Saved to your downloads',g_fa:'Inheritance',reciteur:'Reciter',eigen:'Own files',speelBlz:'Play this page',luister:'Listen',luisterV:'Listen to this part',voordrager:'Reciter',herhaalt:'repeats each verse',onbek:'Name unknown',gStroom:'Choose a reciter. The sound comes straight from everyayah.com, so you need internet.',gDicht:'Sound from other sites is blocked here. Listening to reciters directly only works when this app has its own web address. Your own mp3 files do work here.',gFout:'The sound could not load. Are you online?',gVerzen:'verses',gDeel:'first {n} of {m} verses',gGa:'Verse',gVan:'by',gHint:'Choose a poem and tap Recite: the app listens and shows which word you are at. Tap a verse to start there.',g_tj:'Tajwid',g_qi:"Qira’at",g_ha:'Hadith sciences',g_aq:'Creed',g_na:'Arabic grammar',g_ma:'Logic',g_si:'Life of the Prophet ﷺ',versie:'version',tRc:'Recite',rcFrom:'Recite from here',ov:'Test me',ovT:'Show word',ovV:'Test me from here',rcStop:'Stop',rcLoad:'Loading speech model: {n}% (38 MB, once)',rcNo:'The microphone is not available here. If you just allowed it, tap Recite again. If that fails, open this page in Chrome or Safari instead of the Claude app.',rcNoMic:'No microphone found.',rcErr:'Could not start: {e}',load:'Loading the Quran…',tIndex:'Index',tMarks:'Bookmarks',tProg:'Progress',tAudio:'Audio',tSet:'Settings',close:'Close',
 surahs:'Surahs',juzs:'Juz',hizbs:'Hizb',searchPh:'Surah, page number or Arabic words',filterPh:'Filter surahs',ayahs:'Ayahs',pages:'Pages',all:'All',
 perJuz:'By juz',read:'Read',memo:'Memorized',hifzSurah:'Memorization by surah',qari:'Reciter',
 qariHint:'Add a reciter’s mp3 files, per ayah named like 001001.mp3 (surah + ayah, as on everyayah.com) or per surah like 001.mp3. They stay on this device and play offline. While playing, the ayah lights up and the mushaf turns the page by itself.',
-addFiles:'Add files',removeAll:'Remove all',myRec:'My recitations',recHint:'Press and hold an ayah in the mushaf and choose “Record”. Your phone opens its recorder; the recording is linked to that ayah.',
+addFiles:'Add files',removeAll:'Remove all',myRec:'My recitations',recHint:'Tap Recite and choose “Record”. Your phone opens its recorder; the recording is linked to that ayah.',
 repeat:'Repeat each ayah',repHint:'Useful for memorizing.',times:'×',
 page:'Page',juz:'Juz',hizb:'Hizb',ayahsN:'ayahs',mecca:'Meccan',medina:'Medinan',bmAyah:'Bookmark',memorized:'Memorized',playFrom:'Play from here',record:'Record',copy:'Copy text',copied:'Copied',notePh:'Your note',color:'Colour',recs:'Recordings of this ayah',
 noBmA:'No ayah bookmarks yet. Press and hold an ayah in the mushaf to add one.',noBmP:'No page bookmarks yet. Tap the page and use the bookmark icon at the top.',
 open:'Open',remove:'Remove',sure:'Are you sure?',yes:'Yes',no:'Cancel',cont:'Continue reading',start:'Start reading',pagesRead:'pages read',ayahsMemo:'ayahs memorized',khatms:'khatms completed',
 newKhatm:'Khatm completed, start again',khatmHint:'Resets all read pages and counts one khatm.',allMemo:'All memorized',clear:'Clear',pageMemo:'Whole page memorized',
-noAudio:'No reciter audio for this ayah. Add files under Audio.',filesAdded:'{n} files added',qariStat:'{a} ayah files and {s} surah files on this device.',qariNone:'No reciter audio added yet.',noRec:'No recordings yet.',recSaved:'Recording saved',
+noAudio:'No reciter audio for this ayah. Add files under Settings.',filesAdded:'{n} files added',qariStat:'{a} ayah files and {s} surah files on this device.',qariNone:'No reciter audio added yet.',noRec:'No recordings yet.',recSaved:'Recording saved',
 lang:'Language',display:'Display',fill:'Fill screen',fit:'Fit',fillHint:'“Fill screen” stretches the page to the full height. “Fit” keeps the printed proportions exactly.',night:'Night mode',showBm:'Colour bookmarks on the page',autoRead:'Count a page as read after 20 seconds of reading',on:'On',off:'Off',
 sync:'Storage',syncOn:'Bookmarks and progress are saved to your account and match on every device.',syncOff:'Bookmarks and progress are saved on this device.',audioLocal:'Recordings and reciter audio stay on this device only.',
 noRes:'No results',textRes:'In the text',goPage:'Go to page {p}',bmAdded:'Bookmark added',bmRemoved:'Bookmark removed',pageRead:'Page read',playing:'Playing',notFile:'No recognised file names',
 hintLong:'Tap to show the controls. Press and hold an ayah for bookmark, memorizing and audio.',pageBm:'Page bookmark',pagesMemo:'pages fully memorized',juzMemo:'Memorization by juz',ofPage:'of page'},
-ar:{tGed:'المتون',pakH:'نسخة احتياطية',pakU:'احفظ كل صفحات المصحف في ملف واحد (نحو 90 م.ب). افعل ذلك على حاسوبك.',pakK:'تجهيز الصفحات',pakB:'جارٍ العمل: {n}%',pakS:'حفظ على هذا الجهاز',pakF:'لم ينجح ذلك. حاول مرة أخرى.',pakG:'حُفظ في التنزيلات',g_fa:'الفرائض',reciteur:'القارئ',eigen:'ملفاتي',speelBlz:'تشغيل هذه الصفحة',luister:'استماع',luisterV:'استمع إلى هذا الجزء',voordrager:'القارئ',herhaalt:'مع التكرار',onbek:'غير معروف',gStroom:'اختر قارئاً. يأتي الصوت مباشرة من everyayah.com ويحتاج إلى الإنترنت.',gDicht:'الصوت من المواقع الأخرى محجوب هنا. الاستماع المباشر يعمل فقط إذا كان للتطبيق عنوان خاص. ملفاتك تعمل هنا.',gFout:'تعذر تحميل الصوت. هل أنت متصل بالإنترنت؟',gVerzen:'بيت',gDeel:'أول {n} من {m} بيت',gGa:'البيت',gVan:'',gHint:'اختر متناً واضغط «تلاوة»: يتابعك التطبيق ويبيّن الكلمة التي وصلت إليها. اضغط على بيت للبدء منه.',g_tj:'التجويد',g_qi:'القراءات',g_ha:'علوم الحديث',g_aq:'العقيدة',g_na:'النحو',g_ma:'المنطق',g_si:'السيرة',versie:'الإصدار',tRc:'تلاوة',rcFrom:'التلاوة من هنا',ov:'تسميع',ovT:'أظهر الكلمة',ovV:'التسميع من هنا',rcStop:'إيقاف',rcLoad:'تحميل نموذج الصوت: {n}% (مرة واحدة، 38 م.ب)',rcNo:'الميكروفون غير متاح هنا. إن سمحت به للتو فاضغط «تلاوة» مرة أخرى، وإلا فافتح الصفحة في كروم أو سفاري.',rcNoMic:'لا يوجد ميكروفون.',rcErr:'تعذر البدء: {e}',load:'جارٍ تحميل القرآن…',tIndex:'الفهرس',tMarks:'العلامات',tProg:'التقدم',tAudio:'الصوت',tSet:'الإعدادات',close:'إغلاق',
+ar:{tLu:'استماع',luVan:'استماع من هنا',vanA:'من آية',totA:'إلى آية',eB:'آخر الصفحة',eS:'آخر السورة',eJ:'آخر الجزء',hStuk:'تكرار المقطع',hAya:'تكرار كل آية',niet:'لا',eind:'∞ حتى توقفه',speel:'تشغيل',pasT:'تطبيق',ronde:'الدورة {n}',rondeV:'الدورة {n} من {m}',tm:'إلى',aanp:'تعديل',soeraB:'هذا ملف سورة كاملة. تكرار مقطع يحتاج إلى ملفات آيات منفصلة.',mee:'متابعة',begin:'البداية',beginH:'حيث أبدأ',beginA:'من آية',start1:'ابدأ',recBij:'مرتبط بـ {a}',soeraL:'السورة',ayaL:'الآية',tGed:'المتون',pakH:'نسخة احتياطية',pakU:'احفظ كل صفحات المصحف في ملف واحد (نحو 90 م.ب). افعل ذلك على حاسوبك.',pakK:'تجهيز الصفحات',pakB:'جارٍ العمل: {n}%',pakS:'حفظ على هذا الجهاز',pakF:'لم ينجح ذلك. حاول مرة أخرى.',pakG:'حُفظ في التنزيلات',g_fa:'الفرائض',reciteur:'القارئ',eigen:'ملفاتي',speelBlz:'تشغيل هذه الصفحة',luister:'استماع',luisterV:'استمع إلى هذا الجزء',voordrager:'القارئ',herhaalt:'مع التكرار',onbek:'غير معروف',gStroom:'اختر قارئاً. يأتي الصوت مباشرة من everyayah.com ويحتاج إلى الإنترنت.',gDicht:'الصوت من المواقع الأخرى محجوب هنا. الاستماع المباشر يعمل فقط إذا كان للتطبيق عنوان خاص. ملفاتك تعمل هنا.',gFout:'تعذر تحميل الصوت. هل أنت متصل بالإنترنت؟',gVerzen:'بيت',gDeel:'أول {n} من {m} بيت',gGa:'البيت',gVan:'',gHint:'اختر متناً واضغط «تلاوة»: يتابعك التطبيق ويبيّن الكلمة التي وصلت إليها. اضغط على بيت للبدء منه.',g_tj:'التجويد',g_qi:'القراءات',g_ha:'علوم الحديث',g_aq:'العقيدة',g_na:'النحو',g_ma:'المنطق',g_si:'السيرة',versie:'الإصدار',tRc:'تلاوة',rcFrom:'التلاوة من هنا',ov:'تسميع',ovT:'أظهر الكلمة',ovV:'التسميع من هنا',rcStop:'إيقاف',rcLoad:'تحميل نموذج الصوت: {n}% (مرة واحدة، 38 م.ب)',rcNo:'الميكروفون غير متاح هنا. إن سمحت به للتو فاضغط «تلاوة» مرة أخرى، وإلا فافتح الصفحة في كروم أو سفاري.',rcNoMic:'لا يوجد ميكروفون.',rcErr:'تعذر البدء: {e}',load:'جارٍ تحميل القرآن…',tIndex:'الفهرس',tMarks:'العلامات',tProg:'التقدم',tAudio:'الصوت',tSet:'الإعدادات',close:'إغلاق',
 surahs:'السور',juzs:'الأجزاء',hizbs:'الأحزاب',searchPh:'سورة أو رقم صفحة أو كلمات',filterPh:'تصفية السور',ayahs:'الآيات',pages:'الصفحات',all:'الكل',
 perJuz:'حسب الجزء',read:'مقروء',memo:'محفوظ',hifzSurah:'الحفظ حسب السورة',qari:'القارئ',
 qariHint:'أضف ملفات mp3 لقارئ، لكل آية باسم مثل 001001.mp3 (السورة + الآية كما في everyayah.com) أو لكل سورة مثل 001.mp3. تبقى على هذا الجهاز وتعمل دون اتصال. أثناء التشغيل تُظلَّل الآية ويقلب المصحف الصفحة تلقائياً.',
-addFiles:'إضافة ملفات',removeAll:'حذف الكل',myRec:'تلاواتي',recHint:'اضغط مطولاً على آية في المصحف واختر «تسجيل». يفتح هاتفك المسجّل وتُربط التلاوة بتلك الآية.',
+addFiles:'إضافة ملفات',removeAll:'حذف الكل',myRec:'تلاواتي',recHint:'اضغط على «تلاوة» واختر «تسجيل». يفتح هاتفك المسجّل وتُربط التلاوة بتلك الآية.',
 repeat:'تكرار كل آية',repHint:'مفيد للحفظ.',times:'×',
 page:'صفحة',juz:'جزء',hizb:'حزب',ayahsN:'آية',mecca:'مكية',medina:'مدنية',bmAyah:'علامة',memorized:'محفوظة',playFrom:'تشغيل من هنا',record:'تسجيل',copy:'نسخ النص',copied:'تم النسخ',notePh:'ملاحظتك',color:'اللون',recs:'تسجيلات هذه الآية',
 noBmA:'لا توجد علامات آيات بعد. اضغط مطولاً على آية في المصحف لإضافة علامة.',noBmP:'لا توجد علامات صفحات بعد. اضغط على الصفحة واستخدم أيقونة العلامة في الأعلى.',
 open:'فتح',remove:'حذف',sure:'هل أنت متأكد؟',yes:'نعم',no:'إلغاء',cont:'متابعة القراءة',start:'ابدأ القراءة',pagesRead:'صفحة مقروءة',ayahsMemo:'آية محفوظة',khatms:'ختمات مكتملة',
 newKhatm:'اكتملت الختمة، ابدأ من جديد',khatmHint:'يعيد الصفحات المقروءة إلى الصفر ويحسب ختمة واحدة.',allMemo:'حُفظت كلها',clear:'مسح',pageMemo:'حفظ الصفحة كاملة',
-noAudio:'لا يوجد صوت لهذه الآية. أضف ملفات من قسم الصوت.',filesAdded:'أُضيف {n} ملف',qariStat:'{a} ملف آيات و{s} ملف سور على هذا الجهاز.',qariNone:'لم يُضف صوت قارئ بعد.',noRec:'لا توجد تسجيلات بعد.',recSaved:'حُفظ التسجيل',
+noAudio:'لا يوجد صوت لهذه الآية. أضف ملفات من الإعدادات.',filesAdded:'أُضيف {n} ملف',qariStat:'{a} ملف آيات و{s} ملف سور على هذا الجهاز.',qariNone:'لم يُضف صوت قارئ بعد.',noRec:'لا توجد تسجيلات بعد.',recSaved:'حُفظ التسجيل',
 lang:'اللغة',display:'العرض',fill:'ملء الشاشة',fit:'ملائم',fillHint:'«ملء الشاشة» يمدّ الصفحة إلى كامل الارتفاع. «ملائم» يحافظ على نسب الطبعة تماماً.',night:'الوضع الليلي',showBm:'تلوين العلامات على الصفحة',autoRead:'احتساب الصفحة مقروءة بعد ٢٠ ثانية من القراءة',on:'تشغيل',off:'إيقاف',
 sync:'الحفظ',syncOn:'تُحفظ العلامات والتقدم في حسابك وتتطابق على كل جهاز.',syncOff:'تُحفظ العلامات والتقدم على هذا الجهاز.',audioLocal:'التسجيلات وصوت القارئ على هذا الجهاز فقط.',
 noRes:'لا نتائج',textRes:'في النص',goPage:'إلى صفحة {p}',bmAdded:'أُضيفت العلامة',bmRemoved:'حُذفت العلامة',pageRead:'قُرئت الصفحة',playing:'يُشغَّل',notFile:'لا أسماء ملفات معروفة',
@@ -302,7 +322,7 @@ const num=n=>S.lang==='ar'?ar(n):String(n);
 /* ---------- state (same keys as the first version, so nothing is lost) ---------- */
 const KEY='mushaf-reciteren-state-v1';   // eigen opslag, los van de originele Mushaf
 const nav0=(navigator.language||'nl').slice(0,2);
-const blank=()=>({lang:nav0==='ar'?'ar':nav0==='en'?'en':'nl',mode:'fill',night:false,showBm:true,autoRead:true,rep:1,bmA:{},bmP:{},hz:{},gd:{},gq:{},rd:'0'.repeat(604),kh:0,last:null,hint:0,u:0});
+const blank=()=>({lang:nav0==='ar'?'ar':nav0==='en'?'en':'nl',mode:'fill',night:false,showBm:true,autoRead:true,rep:1,repS:1,rcK:'m',bmA:{},bmP:{},hz:{},gd:{},gq:{},rd:'0'.repeat(604),kh:0,last:null,hint:0,u:0});
 const norm=d=>{const b=blank();d=Object.assign(b,d||{});if(typeof d.rd!=='string'||d.rd.length!==604)d.rd=b.rd;for(const k of['bmA','bmP','hz','gd','gq'])if(!d[k]||typeof d[k]!=='object')d[k]={};return d};
 try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=blank()}
 let dbRef=null,writing=false,dirty=false,wTimer=0,synced=false;
@@ -318,7 +338,7 @@ async function getJSON(url,onp){const r=await fetch(url);if(!r.ok)throw new Erro
 async function boot(){
   $('#loadMsg').textContent=t('load');
   try{
-    SUR=await getJSON('surahs.json?24');
+    SUR=await getJSON('surahs.json?25');
     RG=await getJSON('rg.json',g=>$('#loadBar').style.width=Math.min(25,g/14000)+'%');
     AY=await getJSON('ayat.json',g=>$('#loadBar').style.width=Math.min(100,25+g/20300)+'%');
   }catch(e){$('#loadMsg').textContent='⚠ '+e.message;return}
@@ -334,7 +354,7 @@ async function boot(){
 function applyLang(){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
   $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-  $('#pClose').setAttribute('aria-label',t('close'));$('#bSet').setAttribute('aria-label',t('tSet'));
+  $('#pClose').setAttribute('aria-label',t('close'));$('#bSet').setAttribute('aria-label',t('tSet'));$('#plAan').setAttribute('aria-label',t('aanp'));
   if(cur)updChrome();
 }
 function applyView(){document.body.classList.toggle('fit',S.mode==='fit');document.body.classList.toggle('night',!!S.night);if(cur)for(let p=cur-2;p<=cur+2;p++)paint(p)}
@@ -381,15 +401,17 @@ $('#sl').oninput=e=>$('#sOut').textContent=num(e.target.value);
 $('#sl').onchange=e=>goPage(+e.target.value,false);
 addEventListener('resize',()=>{if(cur)SL[cur].scrollIntoView({inline:'start',block:'nearest'})});
 addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||$('.panel.open')||$('.sheet.open'))return;
-  if(e.key==='ArrowLeft')goPage(cur+1);if(e.key==='ArrowRight')goPage(cur-1);if(e.key===' '){e.preventDefault();toggleUI()}});
+  if(e.key==='ArrowLeft')goPage(cur+1);if(e.key==='ArrowRight')goPage(cur-1);if(e.key===' '){e.preventDefault();tik()}});
 
 /* tap = show/hide controls; press and hold = select ayah */
 let pd=null,lpT=0;
 const toggleUI=v=>document.body.classList.toggle('ui',v);
+/* tijdens het luisteren gaat een tik over het afspeelbalkje */
+const tik=()=>playI>=0?document.body.classList.toggle('plw'):toggleUI();
 rd.addEventListener('pointerdown',e=>{if(e.button)return;pd={x:e.clientX,y:e.clientY,t:Date.now(),lp:false};clearTimeout(lpT);
   lpT=setTimeout(()=>{if(!pd)return;const i=hit(e.clientX,e.clientY);if(i>=0){pd.lp=true;navigator.vibrate?.(15);ayahSheet(i)}},480)});
 rd.addEventListener('pointermove',e=>{if(pd&&Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>10){clearTimeout(lpT);pd.mv=true}});
-rd.addEventListener('pointerup',e=>{clearTimeout(lpT);if(pd&&!pd.lp&&!pd.mv&&Date.now()-pd.t<450)toggleUI();pd=null});
+rd.addEventListener('pointerup',e=>{clearTimeout(lpT);if(pd&&!pd.lp&&!pd.mv&&Date.now()-pd.t<450)tik();pd=null});
 rd.addEventListener('pointercancel',()=>{clearTimeout(lpT);pd=null});
 rd.addEventListener('contextmenu',e=>e.preventDefault());
 function hit(cx,cy){const pg=SL[cur]?.querySelector('.pg');if(!pg||!PG[cur])return -1;const b=pg.getBoundingClientRect();
@@ -409,8 +431,9 @@ const hzCount=s=>((S.hz[s]||'').match(/1/g)||[]).length;
 const pageMemo=p=>{const[a,b]=PG[p];for(let i=a;i<=b;i++)if(!hzHas(AY[i][0],AY[i][1]))return false;return true};
 
 /* ---------- ayah sheet ---------- */
-function openSheet(html,after){$('#sheetBody').innerHTML=html;$('#sheet').classList.add('open');$('#scrim').classList.add('open');after&&after()}
-function closeSheet(){$('#sheet').classList.remove('open');$('#scrim').classList.remove('open');if(selI>=0){const p=AY[selI][2];selI=-1;paint(p)}}
+let vel='';   // welk scherm er in het schuifvel staat: a = aya, l = luisteren, r = reciteren
+function openSheet(html,after,k=''){vel=k;$('#sheetBody').innerHTML=html;$('#sheet').scrollTop=0;$('#sheet').classList.add('open');$('#scrim').classList.add('open');after&&after()}
+function closeSheet(){vel='';$('#sheet').classList.remove('open');$('#scrim').classList.remove('open');if(selI>=0){const p=AY[selI][2];selI=-1;paint(p)}}
 $('#scrim').onclick=closeSheet;
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.sheet.open'))closeSheet();else if($('.panel.open'))closePanel()}});
 async function ayahSheet(i){
@@ -419,14 +442,12 @@ async function ayahSheet(i){
   const pm=pageMemo(r[2]);
   openSheet(`<h3>${esc(sName(r[0]))} ${num(r[0])}:${num(r[1])} <small class="hint">· ${t('page')} ${num(r[2])} · ${t('juz')} ${num(r[3])}</small></h3>
   <div class="atext">${esc(r[6])} ﴿${ar(r[1])}﴾</div>
-  <div class="acts">
+  <div class="acts lijst">
+    <button id="aPlay">${I.kop}${t('luVan')}</button>
+    <button id="aRc">${I.mic}${t('rcFrom')}</button>
     <button id="aBm" class="${bm?'on':''}">${I.bm}${t('bmAyah')}</button>
     <button id="aHz" class="${hzHas(r[0],r[1])?'on':''}">${I.ok}${t('memorized')}</button>
-    <button id="aPg" class="${pm?'on':''}">${I.page}${t('pageMemo')}</button>
-    <button id="aPlay">${I.play}${t('playFrom')}</button>
-    <button id="aRc">${I.mic}${t('rcFrom')}</button>
-    <button id="aOv">${I.oog}${t('ovV')}</button>
-    <button id="aRec">${I.mic}${t('record')}</button>
+    ${hzHas(r[0],r[1])?`<button id="aPg" class="sub ${pm?'on':''}">${I.page}${t('pageMemo')}</button>`:''}
     <button id="aCopy">${I.copy}${t('copy')}</button>
   </div>
   <div id="bmEd" ${bm?'':'hidden'}><div class="colors"><span class="hint">${t('color')}</span>${COLS.map((_,c)=>`<button data-c="${c}" class="${(bm?.c|0)===c?'on':''}" aria-label="${t('color')} ${c+1}"><span class="dot c${c}"></span></button>`).join('')}</div>
@@ -435,31 +456,29 @@ async function ayahSheet(i){
     bindRecRows($('#sheetBody'));
     $('#aBm').onclick=()=>{if(S.bmA[k]){delete S.bmA[k];toast(t('bmRemoved'))}else{S.bmA[k]={t:Date.now(),c:0,n:''};toast(t('bmAdded'))}save();ayahSheet(i)};
     $('#aHz').onclick=()=>{hzSet(r[0],r[1],!hzHas(r[0],r[1]));save();ayahSheet(i)};
-    $('#aPg').onclick=()=>{const[a,b]=PG[r[2]];for(let j=a;j<=b;j++)hzSet(AY[j][0],AY[j][1],!pm);save();ayahSheet(i)};
-    $('#aPlay').onclick=()=>{closeSheet();playFrom(i)};
-    $('#aRc').onclick=()=>{closeSheet();rcStart(i)};$('#aOv').onclick=()=>{closeSheet();rcStart(i,null,true)};
-    $('#aRec').onclick=()=>{recCtx={s:r[0],a:r[1],p:r[2]};$('#recIn').click()};
+    if($('#aPg'))$('#aPg').onclick=()=>{const[a,b]=PG[r[2]];for(let j=a;j<=b;j++)hzSet(AY[j][0],AY[j][1],!pm);save();ayahSheet(i)};
+    $('#aPlay').onclick=()=>luSheet(i);$('#aRc').onclick=()=>{if(rc){closeSheet();rcStart(i)}else rcSheet(i)};
     $('#aCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`${r[6]} ﴿${ar(r[1])}﴾\n— ${SUR[r[0]-1][1]} ${r[0]}:${r[1]}`);toast(t('copied'))}catch(e){toast('—')}};
     $$('#bmEd .colors button').forEach(b=>b.onclick=()=>{S.bmA[k].c=+b.dataset.c;save();paint(r[2]);$$('#bmEd .colors button').forEach(x=>x.classList.toggle('on',x===b))});
     const ta=$('#bmNote');ta.oninput=()=>{if(S.bmA[k]){S.bmA[k].n=ta.value.slice(0,1000);clearTimeout(wn);wn=setTimeout(save,600)}};
-  });
+  },'a');
 }
 let wn=0;
 
 /* ---------- panels (hash routes so the phone's back button closes them) ---------- */
-const VIEWS={index:'tIndex',marks:'tMarks',prog:'tProg',audio:'tAudio',set:'tSet',gedichten:'tGed'};
+const VIEWS={index:'tIndex',prog:'tProg',recs:'myRec',set:'tSet',gedichten:'tGed'};
 const isGd=h=>/^gedicht-[a-z]+$/.test(h),isV=h=>!!VIEWS[h]||isGd(h);
 let view='';
 function route(){const h=location.hash.slice(1);if(rc?.g&&h!=='gedicht-'+rc.g.id)rcStop();if(isV(h))showView(h);else{view='';$('#panel').classList.remove('open')}}
 function showView(h){{view=h;$('#pTitle').textContent=isGd(h)?'':t(VIEWS[h]);$('#panel').classList.add('open');document.body.classList.remove('ui');
-    (({index:renderIndex,marks:renderMarks,prog:renderProg,audio:renderAudio,set:renderSet,gedichten:renderGeds})[h]||(()=>renderGed(h.slice(8))))();$('#pBody').scrollTop=0;setTimeout(()=>$('#pClose').focus({preventScroll:true}),260)}}
+    (({index:renderIndex,prog:renderProg,recs:renderRecs,set:renderSet,gedichten:renderGeds})[h]||(()=>renderGed(h.slice(8))))();$('#pBody').scrollTop=0;setTimeout(()=>$('#pClose').focus({preventScroll:true}),260)}}
 addEventListener('hashchange',route);
 let pushed=false;
 const openPanel=v=>{showView(v);if(location.hash!=='#'+v){pushed=!isV(location.hash.slice(1));try{location.hash=v}catch(e){pushed=false}}};
 function closePanel(){if(rc?.g)rcStop();if(isGd(view)){if(gdVia){gdVia=false;history.back()}else location.hash='gedichten';return}if(VIEWS[location.hash.slice(1)]){if(pushed){pushed=false;history.back()}else location.hash='lezen'}$('#panel').classList.remove('open');view=''}
 $('#pClose').onclick=closePanel;
 $$('#bot [data-v]').forEach(b=>b.onclick=()=>openPanel(b.dataset.v));
-$('#tIndex').onclick=()=>openPanel('index');$('#bSet').onclick=()=>openPanel('set');
+$('#bSet').onclick=()=>openPanel('set');
 function openAt(p,i){closePanel();setTimeout(()=>{goPage(p,false);if(i!=null){selI=i;paint(p);setTimeout(()=>{if(selI===i){selI=-1;paint(p)}},2200)}},view?40:0)}
 $('#pBody').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b&&!e.target.closest('[data-hall],[data-dela],[data-delp]'))openAt(+b.dataset.p,b.dataset.i!=null?+b.dataset.i:undefined)});
 
@@ -472,12 +491,13 @@ function renderIndex(){
   const L=S.last,lr=L&&PG[L.p]?AY[PG[L.p][0]]:null;
   $('#pBody').innerHTML=`${lr?`<div class="resume"><span class="ar">${esc(sAr(lr[0]))}</span><span class="mid"><b>${t('cont')}</b><br><small>${esc(sName(lr[0]))} · ${t('page')} ${num(L.p)}</small></span><button class="btn" data-p="${L.p}">${t('open')}</button></div>`:''}
   <input class="search" id="q" type="search" placeholder="${t('searchPh')}" aria-label="${t('searchPh')}">
-  <div class="seg" id="idxSeg">${[['s','surahs'],['j','juzs'],['h','hizbs']].map(([k,l])=>`<button data-k="${k}" class="${idxK===k?'on':''}">${t(l)}</button>`).join('')}</div>
+  <div class="seg vier" id="idxSeg">${[['s','surahs'],['j','juzs'],['h','hizbs'],['m','tMarks']].map(([k,l])=>`<button data-k="${k}" class="${idxK===k?'on':''}">${t(l)}</button>`).join('')}</div>
   <div id="idxOut" class="list"></div>`;
   $('#q').oninput=idxList;$('#idxSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;idxK=b.dataset.k;$$('#idxSeg button').forEach(x=>x.classList.toggle('on',x===b));idxList()};
   idxList()}
 function idxList(){
   const q=$('#q').value.trim();let h='';
+  if(!q&&idxK==='m')return renderMarks();
   if(!q){
     if(idxK==='s')h=SUR.map((_,i)=>surRow(i+1)).join('');
     else{const arr=idxK==='j'?JZ:HZ,lab=idxK==='j'?t('juz'):t('hizb');
@@ -495,7 +515,7 @@ function idxList(){
 /* ---------- bookmarks ---------- */
 let bmK='a',bmC=-1;
 function renderMarks(){
-  $('#pBody').innerHTML=`<div class="seg" id="bmSeg"><button data-k="a" class="${bmK==='a'?'on':''}">${t('ayahs')}</button><button data-k="p" class="${bmK==='p'?'on':''}">${t('pages')}</button></div>
+  $('#idxOut').innerHTML=`<div class="seg" id="bmSeg"><button data-k="a" class="${bmK==='a'?'on':''}">${t('ayahs')}</button><button data-k="p" class="${bmK==='p'?'on':''}">${t('pages')}</button></div>
   <div class="chips" id="bmChips"><button data-c="-1" class="${bmC<0?'on':''}">${t('all')}</button>${COLS.map((_,c)=>`<button data-c="${c}" class="${bmC===c?'on':''}" aria-label="${t('color')} ${c+1}"><span class="dot c${c}"></span></button>`).join('')}</div><div id="bmOut" class="list"></div>`;
   $('#bmSeg').onclick=e=>{const b=e.target.closest('button');if(b){bmK=b.dataset.k;renderMarks()}};
   $('#bmChips').onclick=e=>{const b=e.target.closest('button');if(b){bmC=+b.dataset.c;renderMarks()}};
@@ -554,22 +574,31 @@ async function recList(){try{const d=await openDB();const all=d?await rq(d.trans
 const STROOM=!/claude/i.test(location.hostname);
 const QARI=[['Alafasy_64kbps','Mishary al-Afasy'],['Husary_64kbps','Mahmoud al-Husary'],['Husary_Muallim_128kbps','Al-Husary (leermeester)'],['Minshawy_Murattal_128kbps','Muhammad al-Minshawi'],['Abdul_Basit_Murattal_64kbps','Abdul Basit (murattal)'],['Abdul_Basit_Mujawwad_128kbps','Abdul Basit (mujawwad)'],['Abdurrahmaan_As-Sudais_64kbps','Abdurrahman as-Sudais'],['Saood_ash-Shuraym_64kbps','Saud ash-Shuraym'],['MaherAlMuaiqly128kbps','Maher al-Muaiqly'],['Ghamadi_40kbps','Saad al-Ghamdi'],['Yasser_Ad-Dussary_128kbps','Yasser ad-Dussary'],['Hudhaify_64kbps','Ali al-Hudhaify'],['Muhammad_Ayyoub_64kbps','Muhammad Ayyub'],['Abu_Bakr_Ash-Shaatree_64kbps','Abu Bakr ash-Shatri'],['Hani_Rifai_64kbps','Hani ar-Rifai'],['ahmed_ibn_ali_al_ajamy_128kbps','Ahmad al-Ajmi'],['Nasser_Alqatami_128kbps','Nasser al-Qatami'],['Muhammad_Jibreel_64kbps','Muhammad Jibreel']];
 const qariNu=()=>!STROOM||S.qari==='eigen'?null:QARI.find(q=>q[0]===S.qari)||QARI[0];
-const au=new Audio(),auV=new Audio();auV.preload='auto';let plUrl='',plMode='',repLeft=0,plG=null,plNr=0;
+const au=new Audio(),auV=new Audio();auV.preload='auto';let plR=null,plUrl='',plMode='',repLeft=0,plG=null,plNr=0;
 const mpNaam=r=>String(r[0]).padStart(3,'0')+String(r[1]).padStart(3,'0');
 const plZeg=(a,b)=>{const s=document.createElement('small');s.textContent=b;$('#plTxt').replaceChildren(a,...(b?[s]:[]))};
 async function speel(){const nr=++plNr;$('#player').classList.add('on');document.body.classList.toggle('plg',!!plG);
   try{await au.play()}catch(e){if(nr===plNr&&e.name!=='AbortError'){toast(t(plG||qariNu()?'gFout':'noAudio'),4000);stopPlay()}}}
+/* plR: het gekozen stuk {a,b: eerste en laatste aya, n: aantal rondes (0 = tot je stopt), k: ronde nu} */
+const plNaam=i=>`${num(AY[i][0])}:${num(AY[i][1])}`;
+function plLabel(){const r=AY[playI],q=qariNu(),{a,b,n,k}=plR,x=document.createElement('b');x.textContent=n===1?'':n?t('rondeV',{n:num(k),m:num(n)}):t('ronde',{n:num(k)});
+  plZeg(`${sName(r[0])} ${num(r[0])}:${num(plMode==='s'?1:r[1])}`,(a===b?plNaam(a):`${plNaam(a)} ${t('tm')} ${plNaam(b)}`)+(q?' · '+q[1]:''));if(x.textContent)$('#plTxt').prepend(x)}
+function plStuk(a,b,n){if(rc)rcStop();toggleUI(false);document.body.classList.remove('plw');plR={a,b,n,k:1};playFrom(a)}
+/* de aya hierna: verder in het stuk, een nieuwe ronde, of klaar (-1) */
+const plNa=()=>playI<plR.b?playI+1:!plR.n||plR.k<plR.n?plR.a:-1;
+function plVerder(stop){let i=plNa();if(plMode==='s'){const s=AY[playI][0]+1,e=s<115?IDX[s+':1']:1e9;i=e<=plR.b?e:!plR.n||plR.k<plR.n?plR.a:-1}   // bestand van een hele soera
+  if(i<0){if(stop)stopPlay();return}if(i<=playI)plR.k++;playFrom(i)}
 async function playFrom(i,keepRep){
   const r=AY[i],q=qariNu();let src='';plG=null;plMode='a';
   if(q)src=`https://everyayah.com/data/${q[0]}/${mpNaam(r)}.mp3`;
-  else{let blob=await getv("qari",mpNaam(r));if(!blob){blob=await getv("qari",mpNaam(r).slice(0,3));plMode='s'}
+  else{let blob=await getv("qari",mpNaam(r));if(!blob){blob=await getv("qari",mpNaam(r).slice(0,3));plMode='s';if(blob&&(r[1]!==1||plR.b<i+SUR[r[0]-1][4]-1))toast(t('soeraB'),5000)}
     if(!blob){toast(t(STROOM||S.qari==='eigen'?'noAudio':'gDicht'),STROOM?2200:6000);stopPlay();return}
     if(plUrl)URL.revokeObjectURL(plUrl);src=plUrl=URL.createObjectURL(blob)}
   if(!keepRep)repLeft=(S.rep|0)-1;
-  au.src=src;if(q&&i+1<AY.length)auV.src=`https://everyayah.com/data/${q[0]}/${mpNaam(AY[i+1])}.mp3`;
-  const old=playI;playI=i;if(old>=0)paint(AY[old][2]);
+  au.src=src;const old=playI;playI=i;const na=plNa();if(q&&na>=0)auV.src=`https://everyayah.com/data/${q[0]}/${mpNaam(AY[na])}.mp3`;
+  if(old>=0)paint(AY[old][2]);
   if(r[2]!==cur)goPage(r[2]);paint(r[2]);
-  plZeg(`${sName(r[0])} ${num(r[0])}:${num(plMode==='s'?1:r[1])}`,q?q[1]:'');speel()}
+  plLabel();speel()}
 /* voordracht van een gedicht: delen [bestand, beginvers, beginseconde]; per gedicht zijn er vaak meer voordragers */
 const gdWie=id=>GG[id]&&(GG[id].find(x=>x.item===S.gq[id])||GG[id][0]);
 const gdDeel=(g,i)=>{const d=gdWie(g.id).d;let k=0;while(k+1<d.length&&d[k+1][1]<=i+1)k++;return k};
@@ -600,30 +629,66 @@ au.onended=()=>{
   if(plG){const{g,k,x}=plG;k+1<x.d.length?gdSpeel(g,k+1):stopPlay();return}
   if(playI<0)return;
   if(plMode==='a'&&repLeft>0){repLeft--;au.currentTime=0;au.play().catch(()=>{});return}
-  if(plMode==='s'){const s=AY[playI][0];const nx=AY.findIndex(r=>r[0]===s+1);nx>0?playFrom(nx):stopPlay()}
-  else if(playI+1<AY.length)playFrom(playI+1);else stopPlay()};
+  plVerder(true)};
 const plIcoon=()=>{$('#plPause svg').innerHTML=au.paused?'<path d="M8 5l11 7-11 7z"/>':'<path d="M8 5v14M16 5v14"/>'};au.onplay=au.onpause=plIcoon;
-function stopPlay(){plNr++;au.pause();if(plG&&!rc&&gdA>=0)gdMerk(-1,-1);plG=null;const o=playI;playI=-1;if(o>=0)paint(AY[o][2]);$('#player').classList.remove('on');document.body.classList.remove('plg')}
+function stopPlay(){plNr++;au.pause();if(plG&&!rc&&gdA>=0)gdMerk(-1,-1);plG=null;const o=playI;playI=-1;if(o>=0)paint(AY[o][2]);$('#player').classList.remove('on');document.body.classList.remove('plg','plw')}
 $('#plStop').onclick=stopPlay;$('#plPause').onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
-$('#plNext').onclick=()=>{if(plG){if(plG.k+1<plG.x.d.length)gdSpeel(plG.g,plG.k+1)}else if(playI>=0&&playI+1<AY.length)playFrom(playI+1)};
-$('#plPrev').onclick=()=>{if(plG){if(plG.k>0)gdSpeel(plG.g,plG.k-1)}else if(playI>0)playFrom(playI-1)};
+$('#plNext').onclick=()=>{if(plG){if(plG.k+1<plG.x.d.length)gdSpeel(plG.g,plG.k+1)}else if(playI>=0)plVerder()};
+$('#plPrev').onclick=()=>{if(plG){if(plG.k>0)gdSpeel(plG.g,plG.k-1)}else if(playI>=0)playFrom(Math.max(plR.a,playI-1))};
+$('#plAan').onclick=()=>luSheet();
 
-/* ---------- audio panel ---------- */
-async function renderAudio(){
-  const ks=await keys('qari'),na=ks.filter(k=>String(k).length===6).length,ns=ks.length-na,rs=await recList();
-  const qn=qariNu();
-  $('#pBody').innerHTML=(STROOM?`<div class="card"><h3 style="margin-top:0">${t('reciteur')}</h3><p class="hint">${t('gStroom')}</p><div class="fld"><select id="qSel" class="qsel" aria-label="${t('reciteur')}">${QARI.map(q=>`<option value="${q[0]}" ${qn===q?'selected':''}>${q[1]}</option>`).join('')}<option value="eigen" ${qn?'':'selected'}>${t('eigen')}</option></select><button class="btn" id="qBlz">${I.play}${t('speelBlz')}</button></div></div>`:`<p class="hint">${t('gDicht')}</p>`)+`<div class="card"><h3 style="margin-top:0">${t(STROOM?'eigen':'qari')}</h3><p class="hint">${t('qariHint')}</p>
-    <p class="hint"><b>${ks.length?t('qariStat',{a:num(na),s:num(ns)}):t('qariNone')}</b></p>
-    <div class="fld"><label class="btn"><input type="file" id="qariIn" accept="audio/mpeg,audio/*,.mp3" multiple><span>${t('addFiles')}</span></label>${ks.length?`<button class="btn ghost" id="qariDel">${t('removeAll')}</button>`:''}</div><div id="qariConf"></div>
-    <h3>${t('repeat')}</h3><div class="chips" id="repC">${[1,2,3,5,10].map(n=>`<button data-n="${n}" class="${(S.rep|0)===n?'on':''}">${num(n)}${t('times')}</button>`).join('')}</div><p class="hint" style="margin:0">${t('repHint')}</p></div>
-  <h3>${t('myRec')}</h3><p class="hint">${t('recHint')}</p>
-  <div id="recs" class="list">${rs.length?rs.map(recRow).join(''):`<div class="empty">${t('noRec')}</div>`}</div>`;
-  bindRecRows($('#recs'));
-  if(STROOM){$('#qSel').onchange=e=>{S.qari=e.target.value;save();if(playI>=0)playFrom(playI)};$('#qBlz').onclick=()=>{const i=AY.findIndex(r=>r[2]===cur);closePanel();playFrom(i)}}
-  $('#repC').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.rep=+b.dataset.n;save();$$('#repC button').forEach(x=>x.classList.toggle('on',x===b))};
+/* ---------- schuifvel Luisteren en Reciteren ---------- */
+/* aya kiezen: soera en ayanummer naast elkaar */
+const kiesA=(id,i)=>`<span class="ka"><select id="${id}S" class="qsel" aria-label="${t('soeraL')}">${SUR.map((_,s)=>`<option value="${s+1}" ${AY[i][0]===s+1?'selected':''}>${num(s+1)}. ${esc(sName(s+1))}</option>`).join('')}</select><select id="${id}A" class="qsel" aria-label="${t('ayaL')}"></select></span>`;
+function kiesZet(id,i){const s=AY[i][0],a=$('#'+id+'A');$('#'+id+'S').value=s;if(+a.dataset.s!==s){a.dataset.s=s;a.innerHTML=Array.from({length:SUR[s-1][4]},(_,k)=>`<option value="${k+1}">${num(k+1)}</option>`).join('')}a.value=AY[i][1]}
+/* bij een andere soera: 'Van' begint bij aya 1, 'Tot en met' bij de laatste */
+const kiesBind=(id,laatste,fn)=>{$('#'+id+'S').onchange=e=>{const s=+e.target.value;fn(IDX[s+':'+(laatste?SUR[s-1][4]:1)])};$('#'+id+'A').onchange=e=>fn(IDX[$('#'+id+'S').value+':'+e.target.value])};
+const rij=(ic,l,x)=>`<div class="lr">${ic}<span>${l}</span>${x}</div>`;
+const keus=(id,l,v,nm)=>`<select id="${id}" class="qsel" aria-label="${nm}">${l.map(([k,n])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
+const juzEind=i=>{const j=AY[i][3];return j<30?JZ[j+1]-1:AY.length-1};
+function luSheet(i=-1){const bezig=playI>=0&&plR&&i<0,p=PG[i>=0?AY[i][2]:cur];let a=bezig?plR.a:i>=0?i:p[0],b=bezig?plR.b:p[1];const q0=qariNu(),eigen=!q0;
+  const x=n=>num(n)+t('times'),reps=[1,2,3,5,10],rs=reps.includes(S.repS)||S.repS===0?S.repS:1;
+  openSheet(`<h3 class="mid">${t('tLu')}</h3>
+  ${rij(I.van,t('vanA'),kiesA('lv',a))}${rij(I.tot,t('totA'),kiesA('lt',b))}
+  <div class="chips eind" id="lE">${['eB','eS','eJ'].map(k=>`<button data-k="${k}">${t(k)}</button>`).join('')}</div>
+  ${rij(I.stuk,t('hStuk'),keus('lR',[[1,t('niet')],...[2,3,5,10].map(n=>[n,x(n)]),[0,t('eind')]],rs,t('hStuk')))}
+  ${rij(I.een,t('hAya'),keus('lH',[[1,t('niet')],...[2,3,5,10].map(n=>[n,x(n)])],S.rep|0,t('hAya')))}
+  ${STROOM?rij(I.wie,t('reciteur'),keus('lQ',[...QARI,['eigen',t('eigen')]],q0?q0[0]:'eigen',t('reciteur'))):''}
+  <div id="lN" ${eigen?'':'hidden'}><p class="hint">${t(STROOM?'gStroom':'gDicht')}</p><button class="btn ghost" id="lF">${t('addFiles')}</button></div>
+  <button class="btn groot" id="lGo">${bezig?I.ok:I.play}${t(bezig?'pasT':'speel')}</button>`,()=>{
+    const toon=()=>{kiesZet('lv',a);kiesZet('lt',b);const e={eB:PG[AY[a][2]][1],eS:IDX[AY[a][0]+':'+SUR[AY[a][0]-1][4]],eJ:juzEind(a)};$$('#lE button').forEach(k=>{k.dataset.i=e[k.dataset.k];k.classList.toggle('on',e[k.dataset.k]===b)})};toon();
+    kiesBind('lv',false,n=>{const s=AY[n][0],ander=s!==AY[a][0];a=n;if(b<a||ander)b=Math.min(PG[AY[a][2]][1],IDX[s+':'+SUR[s-1][4]]);toon()});kiesBind('lt',true,n=>{b=n;if(a>b)a=AY[a][0]===AY[b][0]?b:IDX[AY[b][0]+':1'];toon()});
+    $('#lE').onclick=e=>{const k=e.target.closest('button');if(k){b=+k.dataset.i;toon()}};
+    if($('#lQ'))$('#lQ').onchange=e=>$('#lN').hidden=e.target.value!=='eigen';
+    $('#lF').onclick=()=>{if($('#lQ')){S.qari=$('#lQ').value;save()}closeSheet();openPanel('set');setTimeout(()=>$('#eigenBox')?.scrollIntoView({behavior:'smooth'}),400)};
+    $('#lGo').onclick=()=>{const n=+$('#lR').value,h=+$('#lH').value,wie=$('#lQ')?.value,anders=wie!==undefined&&wie!==(q0?q0[0]:'eigen'),rep0=S.rep|0;S.repS=n;S.rep=h;if(wie!==undefined)S.qari=wie;save();closeSheet();
+      if(bezig&&playI>=0&&a===plR.a&&playI<=b){plR={a,b,n,k:n?Math.min(plR.k,n):plR.k};if(rep0!==h)repLeft=h-1;anders?playFrom(playI):plLabel();return}   // gewoon doorspelen waar je was
+      plStuk(a,b,n)}},'l')}
+async function rcSheet(i=-1){let a=i>=0?i:PG[cur][0],kies=i>=0;const n=(await recList()).length;
+  openSheet(`<h3 class="mid">${t('tRc')}</h3>
+  <div class="twee2" id="rK"><button data-k="m">${I.oogo}${t('mee')}</button><button data-k="o">${I.oog}${t('ov')}</button></div>
+  ${rij(I.van,t('begin'),keus('rB',[['h',t('beginH')],['a',t('beginA')]],kies?'a':'h',t('begin')))}
+  <div id="rA">${rij('<i class="i"></i>',t('ayaL'),kiesA('rv',a))}</div>
+  <button class="lr" id="rO">${I.rec}<span>${t('record')}<small></small></span>${I.go}</button>
+  <button class="lr" id="rM">${I.lijst}<span>${t('myRec')}</span><b id="rMn">${num(n)}</b>${I.go}</button>
+  <button class="btn groot" id="rGo">${I.mic}${t('start1')}</button>`,()=>{
+    const toon=()=>{kiesZet('rv',a);$('#rA').hidden=!kies;$('#rO small').textContent=t('recBij',{a:rcNaam(a)});$$('#rK button').forEach(b=>{const o=b.dataset.k===S.rcK;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)})};toon();
+    $('#rK').onclick=e=>{const b=e.target.closest('button');if(b){S.rcK=b.dataset.k;save();toon()}};
+    $('#rB').onchange=e=>{kies=e.target.value==='a';toon()};kiesBind('rv',false,n=>{a=n;toon()});
+    $('#rO').onclick=()=>{recCtx={s:AY[a][0],a:AY[a][1],p:AY[a][2]};$('#recIn').click()};
+    $('#rM').onclick=()=>{closeSheet();openPanel('recs')};
+    $('#rGo').onclick=()=>{closeSheet();rcStart(kies?a:-1,null,S.rcK==='o')}},'r')}
+$('#bLu').onclick=()=>luSheet();
+
+/* ---------- mijn opnames en eigen geluidsbestanden ---------- */
+async function renderRecs(){const rs=await recList();if(view!=='recs')return;
+  $('#pBody').innerHTML=`<p class="hint">${t('recHint')}</p><div id="recs" class="list">${rs.length?rs.map(recRow).join(''):`<div class="empty">${t('noRec')}</div>`}</div>`;bindRecRows($('#recs'))}
+async function eigenSet(){const ks=await keys('qari'),box=$('#eigenBox');if(!box)return;const na=ks.filter(k=>String(k).length===6).length,ns=ks.length-na;
+  box.innerHTML=`<h3>${t('eigen')}</h3><p class="hint">${t('qariHint')}</p><p class="hint"><b>${ks.length?t('qariStat',{a:num(na),s:num(ns)}):t('qariNone')}</b></p>
+    <div class="fld"><label class="btn bestand"><input type="file" id="qariIn" accept="audio/mpeg,audio/*,.mp3" multiple><span>${t('addFiles')}</span></label>${ks.length?`<button class="btn ghost" id="qariDel">${t('removeAll')}</button>`:''}</div><div id="qariConf"></div>`;
   $('#qariIn').onchange=async e=>{let n=0;for(const f of e.target.files){const m=f.name.match(/(\d{3})(\d{3})?\.mp3$/i);if(!m)continue;const s=+m[1];if(s<1||s>114)continue;await put('qari',m[2]?m[1]+m[2]:m[1],f);n++}
-    e.target.value='';toast(n?t('filesAdded',{n:num(n)}):t('notFile'));renderAudio()};
-  const qd=$('#qariDel');if(qd)qd.onclick=()=>confirmIn('#qariConf',async()=>{await del('qari',null);renderAudio()})}
+    e.target.value='';toast(n?t('filesAdded',{n:num(n)}):t('notFile'));eigenSet()};
+  const qd=$('#qariDel');if(qd)qd.onclick=()=>confirmIn('#qariConf',async()=>{await del('qari',null);eigenSet()})}
 const recUrls=new Map();
 function recRow(x){const d=new Date(x.t);return `<div class="card rec" data-id="${esc(x.id)}"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">${esc(sName(x.s))} ${num(x.s)}:${num(x.a)}</b><small class="hint">${esc(d.toLocaleString(S.lang==='ar'?'ar':S.lang,{dateStyle:'medium',timeStyle:'short'}))}</small><button class="icon" data-rgo="${x.p}" aria-label="${t('open')}">${I.go}</button><button class="icon" data-rdel aria-label="${t('remove')}">${I.del}</button></div><audio controls preload="none"></audio><div data-conf></div></div>`}
 async function bindRecRows(root){for(const el of root.querySelectorAll('.rec')){const id=el.dataset.id;const x=await getv('rec',id);if(!x)continue;
@@ -632,7 +697,7 @@ async function bindRecRows(root){for(const el of root.querySelectorAll('.rec')){
   el.querySelector('[data-rdel]').onclick=()=>{const c=el.querySelector('[data-conf]');c.innerHTML=`<div class="confirm"><b style="flex:1">${t('sure')}</b><button class="btn warn">${t('yes')}</button><button class="btn ghost">${t('no')}</button></div>`;const[y,n]=c.querySelectorAll('button');y.onclick=async()=>{await del('rec',id);el.remove()};n.onclick=()=>c.innerHTML=''}}}
 let recCtx=null;
 $('#recIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!recCtx)return;const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  await put('rec',id,{id,blob:f,s:recCtx.s,a:recCtx.a,p:recCtx.p,t:Date.now()});toast(t('recSaved'));if($('#sheet').classList.contains('open')&&selI>=0)ayahSheet(selI)};
+  await put('rec',id,{id,blob:f,s:recCtx.s,a:recCtx.a,p:recCtx.p,t:Date.now()});toast(t('recSaved'));if(vel==='a'&&selI>=0)ayahSheet(selI);else if(vel==='r')$('#rMn').textContent=num((await recList()).length)};
 
 /* ---------- reciteren: microfoon -> worker (klanken) -> volger -> aya oplichten en omslaan ---------- */
 let rc=null,rcOor=null,rcKlaar=false,rcTekst=null,rcWaar=-1;
@@ -738,7 +803,7 @@ async function rcStart(i=-1,g=null,ov=false){
   }catch(e){if(rc===mij)rcStop();else rcRuim(mij);toast(e.name==='NotAllowedError'||e.name==='SecurityError'?t('rcNo'):e.name==='NotFoundError'?t('rcNoMic'):t('rcErr',{e:e.message||e.name}),9000)}}
 function rcRuim(x){x.str?.getTracks().forEach(k=>k.stop());x.ctx?.close().catch(()=>{});x.slaap?.release?.().catch(()=>{})}
 function rcStop(){if(!rc)return;const x=rc;rc=null;rcRuim(x);rcOor?.postMessage({soort:'wis'});rcMerk(-1);if(x.g)gdMerk(-1,-1);ovUit();rcWaar=-1;document.body.classList.remove('rc','rcg');$('#recite').classList.remove('on');$('#rcL').style.width=0}
-$('#bRc').onclick=()=>rc?rcStop():rcStart();$('#rcS').onclick=rcStop;
+$('#bRc').onclick=()=>rc?rcStop():rcSheet();$('#rcS').onclick=rcStop;
 $('#rcO').onclick=()=>{const o=rc?.ov;if(!o){ovAan();return}if(o.zoek)ovNaar(rc.g?gdEerste():PG[cur][0]);if(o.pos<o.E.length){o.toon();ovToon()}};
 addEventListener('pagehide',rcStop);
 
@@ -817,11 +882,11 @@ function renderSet(){
   $('#pBody').innerHTML=`<h3 style="margin-top:4px">${t('lang')}</h3><div class="seg" id="lSeg">${[['nl','Nederlands'],['en','English'],['ar','العربية']].map(([k,l])=>`<button data-k="${k}" class="${S.lang===k?'on':''}">${l}</button>`).join('')}</div>
   <h3>${t('display')}</h3><div class="seg" id="mSeg"><button data-k="fill" class="${S.mode!=='fit'?'on':''}">${t('fill')}</button><button data-k="fit" class="${S.mode==='fit'?'on':''}">${t('fit')}</button></div><p class="hint">${t('fillHint')}</p>
   <div class="card">${sw('nSw',S.night,t('night'))}${sw('bSw',S.showBm,t('showBm'))}${sw('aSw',S.autoRead,t('autoRead'))}</div>
-  <h3>${t('sync')}</h3><p class="hint">${synced?t('syncOn'):t('syncOff')} ${t('audioLocal')}</p><div id="pak"></div><p class="hint" style="text-align:center;margin-top:22px"><b>Mushaf Reciteren</b> · ${t('versie')} ${VERSIE}</p>`;
+  <h3>${t('sync')}</h3><p class="hint">${synced?t('syncOn'):t('syncOff')} ${t('audioLocal')}</p><div id="eigenBox"></div><div id="pak"></div><p class="hint" style="text-align:center;margin-top:22px"><b>Mushaf Reciteren</b> · ${t('versie')} ${VERSIE}</p>`;
   $('#lSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.k;save();applyLang();route()};
   $('#mSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.k;save();applyView();renderSet()};
   const bind=(id,k)=>$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v==='1';save();applyView();renderSet()};
-  bind('nSw','night');bind('bSw','showBm');bind('aSw','autoRead');pakSet()}
+  bind('nSw','night');bind('bSw','showBm');bind('aSw','autoRead');eigenSet();pakSet()}
 
 /* ---------- toast ---------- */
 let tt=0;function toast(m,ms=2200){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms)}
