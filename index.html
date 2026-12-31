@@ -199,6 +199,7 @@ body.ui .player{bottom:calc(var(--sb) + 118px)}
 .lr[hidden],#lN[hidden]{display:none}
 .eind{margin:8px 0 2px;justify-content:flex-end}.eind button{padding:0 10px;font-size:13px}
 .btn.groot{width:100%;min-height:52px;font-size:17px;margin-top:16px}
+.mico{display:inline-flex;gap:3px;flex:none}.mico .i+.i{width:21px}#aRc .i+.i{margin-inline-start:auto;color:var(--mut)}
 #bRc{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .twee2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.twee2 button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:76px;display:grid;place-items:center;align-content:center;gap:6px;font-weight:500}.twee2 button.on{border:2px solid #1f9d6a;background:#1f9d6a1f}
 .seg.vier button{font-size:14px;padding:0 6px;flex:1 1 auto}label.btn.bestand{min-height:46px;border-radius:12px;cursor:pointer}
@@ -236,14 +237,14 @@ body.ovh .rcw{display:none}body.rc.ovh #rd{bottom:calc(var(--sb) + 60px)}
 <div class="recite" id="recite" role="region" aria-label="Reciteren"><div class="rcw" id="rcW" lang="ar"></div><div class="rcb"><i aria-hidden="true"><b id="rcL"></b></i><span id="rcT" role="status"></span><button id="rcO"></button><button id="rcS"></button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="reciteer.js?27"></script>
-<script src="gedicht.js?27"></script>
-<script src="overhoor.js?27"></script>
-<script src="woordplek.js?27"></script>
-<script src="inkt.js?27"></script>
+<script src="reciteer.js?28"></script>
+<script src="gedicht.js?28"></script>
+<script src="overhoor.js?28"></script>
+<script src="woordplek.js?28"></script>
+<script src="inkt.js?28"></script>
 <script>
 {
-const VERSIE='27 (31-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
+const VERSIE='28 (31-12-2026)';   // ophogen bij elke nieuwe versie, zie versies/VERSIES.md
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AD[d]);
@@ -338,7 +339,7 @@ async function getJSON(url,onp){const r=await fetch(url);if(!r.ok)throw new Erro
 async function boot(){
   $('#loadMsg').textContent=t('load');
   try{
-    SUR=await getJSON('surahs.json?27');
+    SUR=await getJSON('surahs.json?28');
     RG=await getJSON('rg.json',g=>$('#loadBar').style.width=Math.min(25,g/14000)+'%');
     AY=await getJSON('ayat.json',g=>$('#loadBar').style.width=Math.min(100,25+g/20300)+'%');
   }catch(e){$('#loadMsg').textContent='⚠ '+e.message;return}
@@ -354,7 +355,7 @@ async function boot(){
 function applyLang(){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
   $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-  $('#pClose').setAttribute('aria-label',t('close'));$('#bSet').setAttribute('aria-label',t('tSet'));$('#plAan').setAttribute('aria-label',t('aanp'));
+  $('#pClose').setAttribute('aria-label',t('close'));$('#bSet').setAttribute('aria-label',t('tSet'));$('#plAan').setAttribute('aria-label',t('aanp'));rcIcoon();
   if(cur)updChrome();
 }
 function applyView(){document.body.classList.toggle('fit',S.mode==='fit');document.body.classList.toggle('night',!!S.night);if(cur)for(let p=cur-2;p<=cur+2;p++)paint(p)}
@@ -444,7 +445,7 @@ async function ayahSheet(i){
   <div class="atext">${esc(r[6])} ﴿${ar(r[1])}﴾</div>
   <div class="acts lijst">
     <button id="aPlay">${I.kop}${t('luVan')}</button>
-    <button id="aRc">${I.mic}${t('rcFrom')}</button>
+    <button id="aRc">${I.mic}${t('rcFrom')}${rcOog()}</button>
     <button id="aBm" class="${bm?'on':''}">${I.bm}${t('bmAyah')}</button>
     <button id="aHz" class="${hzHas(r[0],r[1])?'on':''}">${I.ok}${t('memorized')}</button>
     ${hzHas(r[0],r[1])?`<button id="aPg" class="sub ${pm?'on':''}">${I.page}${t('pageMemo')}</button>`:''}
@@ -669,7 +670,10 @@ function rcSheet(i=-1){
   openSheet(`<h3 class="mid">${t('tRc')}${i>=0?` <small class="hint">· ${esc(rcNaam(i))}</small>`:''}</h3>
   <div class="twee2" id="rK">${[['m','oogo','mee'],['o','oog','ov']].map(([k,ic,l])=>`<button data-k="${k}" class="${S.rcK===k?'on':''}" aria-pressed="${S.rcK===k}">${I[ic]}${t(l)}</button>`).join('')}</div>
   <p class="hint" style="text-align:center;margin:12px 0 4px">${t('rcKeus')}</p>`,()=>{
-    $('#rK').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.rcK=b.dataset.k;save();closeSheet();rcGa(i)}},'r')}
+    $('#rK').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.rcK=b.dataset.k;save();rcIcoon();closeSheet();rcGa(i)}},'r')}
+/* microfoon met een oogje (meelezen) of doorgestreept oogje (overhoren): zo zie je welke stand aanstaat */
+const rcOog=()=>S.rcK?S.rcK==='o'?I.oog:I.oogo:'';
+function rcIcoon(){const b=$('#bRc'),n=t('tRc')+(S.rcK?': '+t(S.rcK==='o'?'ov':'mee'):'');b.firstElementChild.outerHTML=`<span class="mico">${I.mic}${rcOog()}</span>`;b.setAttribute('aria-label',n)}
 const rcGa=i=>S.rcK?rcStart(i,null,S.rcK==='o'):rcSheet(i);
 /* knop Reciteren: tik = beginnen, ingedrukt houden = kiezen */
 {const b=$('#bRc');let T=0,neer=false,lang=false;const kies=()=>{if(rc)return;clearTimeout(T);lang=neer;if(vel!=='r'){navigator.vibrate?.(15);rcSheet()}};
